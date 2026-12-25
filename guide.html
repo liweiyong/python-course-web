@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>课程学习指南 · Python 编程基础</title>
+<link rel="stylesheet" href="css/docs.css" />
+<style>
+.doc-body{
+    --bg:#f6f7f9; --card:#fff; --line:#e2e8f0;
+    --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+    --blue:#2563eb; --blue-bg:#eff6ff;
+    --green:#059669; --green-bg:#ecfdf5;
+    --orange:#d97706; --orange-bg:#fffbeb;
+    --purple:#7c3aed; --purple-bg:#f5f3ff;
+    --red:#dc2626;  --red-bg:#fef2f2;
+    --teal:#0891b2; --teal-bg:#ecfeff;
+  }
+
+.doc-body *{box-sizing:border-box;}
+.doc-body{background:var(--bg);color:var(--text);font-size:14px;line-height:1.75;font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.doc-body .wrap{max-width:1140px;margin:0 auto;padding:0 20px 60px;}
+.doc-body .hero{background:linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 55%,#0284c7 100%);color:#fff;padding:40px 0 32px;}
+.doc-body .hero .wrap{padding-bottom:0;}
+.doc-body .badge{display:inline-block;font-size:12px;letter-spacing:.4px;background:rgba(255,255,255,.18);
+    border:1px solid rgba(255,255,255,.34);padding:3px 11px;border-radius:20px;margin-bottom:12px;}
+.doc-body .hero h1{margin:0 0 6px;font-size:29px;letter-spacing:.5px;}
+.doc-body .hero h2{margin:0 0 10px;font-size:15.5px;font-weight:400;color:rgba(255,255,255,.9);}
+.doc-body .hero p.sub{margin:0;color:rgba(255,255,255,.82);font-size:13.5px;}
+.doc-body .kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.doc-body .kpi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.26);border-radius:10px;
+    padding:8px 16px;min-width:96px;text-align:center;}
+.doc-body .kpi b{display:block;font-size:19px;line-height:1.35;}
+.doc-body .kpi span{font-size:11.5px;color:rgba(255,255,255,.84);}
+.doc-body .actions{margin-top:18px;}
+.doc-body .actions button{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);
+    border-radius:8px;padding:7px 16px;font-size:13px;cursor:pointer;font-family:inherit;margin-right:8px;}
+.doc-body .actions button:hover{background:rgba(255,255,255,.28);}
+.doc-body .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:22px;}
+.doc-body .toc-title{font-size:11.5px;color:var(--text-3);letter-spacing:1px;margin-bottom:9px;}
+.doc-body .toc-list{display:flex;flex-wrap:wrap;gap:8px;}
+.doc-body .toc-list a{font-size:12.5px;color:var(--blue);text-decoration:none;background:var(--blue-bg);
+    border-radius:6px;padding:4px 11px;white-space:nowrap;}
+.doc-body .toc-list a:hover{background:#dfe9ff;}
+.doc-body .sec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:22px;}
+.doc-body .sec > h2{margin:0 0 4px;font-size:19px;color:#12233d;display:flex;align-items:center;gap:9px;}
+.doc-body .sec > h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;flex:0 0 26px;
+    background:var(--blue);color:#fff;border-radius:7px;font-size:13px;}
+.doc-body .sec > .lead{margin:0 0 16px;color:var(--text-2);font-size:13.5px;padding-left:35px;}
+.doc-body h3.blk{margin:20px 0 8px;font-size:15.5px;color:#12233d;padding-left:10px;border-left:4px solid var(--blue);}
+.doc-body h4.blk{margin:14px 0 6px;font-size:14px;color:#243348;}
+.doc-body table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;border:1px solid var(--line);
+    border-radius:8px;overflow:hidden;margin:10px 0 6px;}
+.doc-body th{background:#f2f5fa;color:#334155;font-weight:600;text-align:left;}
+.doc-body th{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body td{padding:8px 11px;border-bottom:1px solid var(--line);vertical-align:top;}
+.doc-body tr:last-child td{border-bottom:0;}
+.doc-body td code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body li code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body p code{background:#f1f3f6;border-radius:3px;padding:1px 5px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;}
+.doc-body tbody tr:hover{background:#fafbfd;}
+.doc-body .totalrow{background:#f2f5fa;font-weight:600;}
+.doc-body .box{border-radius:9px;padding:11px 15px;font-size:13px;margin:12px 0;border-left:4px solid var(--orange);
+    background:var(--orange-bg);color:#7c4a03;}
+.doc-body .box.blue{border-left-color:var(--blue);background:var(--blue-bg);color:#1c3d7a;}
+.doc-body .box.green{border-left-color:var(--green);background:var(--green-bg);color:#0b5f37;}
+.doc-body .box.red{border-left-color:var(--red);background:var(--red-bg);color:#8f1d1d;}
+.doc-body .box.purple{border-left-color:var(--purple);background:var(--purple-bg);color:#4c1d95;}
+.doc-body .step{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.doc-body .step .s{flex:1 1 200px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:10px 13px;}
+.doc-body .step .s .n{font-size:11px;color:#fff;background:var(--blue);border-radius:5px;padding:1px 7px;}
+.doc-body .step .s .t{font-size:13.5px;font-weight:600;color:#243348;margin:6px 0 3px;}
+.doc-body .step .s .d{font-size:12.5px;color:var(--text-2);}
+.doc-body details{border:1px solid var(--line);border-radius:9px;margin-bottom:9px;background:#fcfcfd;}
+.doc-body details[open]{background:#fff;}
+.doc-body summary{cursor:pointer;padding:10px 13px;font-size:14px;font-weight:600;color:#22303f;
+    list-style:none;position:relative;padding-left:30px;border-radius:9px;}
+.doc-body summary::-webkit-details-marker{display:none;}
+.doc-body summary::before{content:"▸";position:absolute;left:12px;top:10px;color:var(--text-3);font-size:12px;transition:transform .15s;}
+.doc-body details[open] > summary::before{transform:rotate(90deg);color:var(--blue);}
+.doc-body summary:hover{background:#f2f5fa;}
+.doc-body details > .dbody{padding:2px 16px 14px 16px;}
+.doc-body .cm{margin:0 0 4px;font-size:13px;color:var(--text-2);}
+.doc-body .cm b{color:#243348;display:inline-block;min-width:78px;}
+.doc-body .chip{display:inline-block;background:#eef2f7;color:#41526b;border-radius:20px;padding:1px 9px;font-size:11.5px;margin-right:5px;}
+.doc-body .chip.b{background:var(--blue-bg);color:#1c3d7a;}
+.doc-body .chip.g{background:var(--green-bg);color:#0b5f37;}
+.doc-body .chip.r{background:var(--red-bg);color:#8f1d1d;}
+.doc-body .chip.p{background:var(--purple-bg);color:#4c1d95;}
+.doc-body .chip.t{background:var(--teal-bg);color:#075e73;}
+.doc-body .partbar{margin:24px 0 10px;padding:10px 16px;border-radius:9px;color:#fff;font-size:15px;font-weight:600;letter-spacing:.5px;}
+.doc-body .partbar.a{background:linear-gradient(90deg,#0e7490,#0891b2);}
+.doc-body .partbar.b{background:linear-gradient(90deg,#6d28d9,#8b5cf6);}
+.doc-body /* 学习指南专用组件 */
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:10px;margin:12px 0;}
+.doc-body .goal{background:#f8fafc;border:1px solid var(--line);border-left:3px solid var(--green);border-radius:8px;padding:10px 13px;}
+.doc-body .goal b{display:block;color:#243348;font-size:13.5px;margin-bottom:2px;}
+.doc-body .goal span{font-size:12.5px;color:var(--text-2);}
+.doc-body .goal .tag{font-size:11px;color:var(--green);background:var(--green-bg);border-radius:4px;padding:0 6px;margin-left:6px;}
+.doc-body .week{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0;}
+.doc-body .week .w{flex:1 1 168px;background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:9px 12px;position:relative;}
+.doc-body .week .w .h{font-size:11.5px;color:var(--blue);font-weight:600;letter-spacing:.5px;}
+.doc-body .week .w .c{font-size:13px;font-weight:600;color:#243348;margin:3px 0 1px;}
+.doc-body .week .w .o{font-size:12px;color:var(--text-2);line-height:1.5;}
+.doc-body .week .w.mile{border-left:3px solid var(--purple);background:#fcfaff;}
+.doc-body .week .w.mile .h{color:var(--purple);}
+.doc-body ul.ck{list-style:none;padding-left:0;margin:8px 0;}
+.doc-body ul.ck li{position:relative;padding-left:23px;margin:5px 0;font-size:13px;color:var(--text-2);}
+.doc-body ul.ck li::before{content:"□";position:absolute;left:2px;top:-1px;color:var(--blue);font-size:16px;line-height:1.6;}
+.doc-body .prompt{background:#0f172a;color:#d7e3f4;border-radius:8px;padding:11px 14px;font-size:12.5px;
+    font-family:"SF Mono",Menlo,Consolas,monospace;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin:8px 0;}
+.doc-body .prompt .hl{color:#7dd3fc;}
+.doc-body .qa{border-left:3px solid var(--teal);padding:2px 0 2px 12px;margin:10px 0;}
+.doc-body .qa .q{font-weight:600;color:#243348;font-size:13.5px;}
+.doc-body .qa .a{font-size:13px;color:var(--text-2);margin-top:2px;}
+.doc-body .linkbtn{display:inline-block;font-size:12.5px;color:var(--blue);text-decoration:none;background:var(--blue-bg);
+    border-radius:6px;padding:4px 11px;margin:2px 6px 2px 0;}
+.doc-body .linkbtn:hover{background:#dfe9ff;}
+.doc-body .linkbtn.g{color:#0b5f37;background:var(--green-bg);}
+.doc-body .linkbtn.g:hover{background:#d5f0e2;}
+.doc-body footer{text-align:center;color:var(--text-3);font-size:12.5px;padding:26px 0 10px;border-top:1px solid var(--line);line-height:1.9;}
+@media (max-width:680px){.doc-body .hero h1{font-size:21px;}
+.doc-body .sec{padding:15px;}
+.doc-body .hero{padding:28px 0 24px;}
+
+  }
+@media print{.doc-body{background:#fff;font-size:10.5pt}
+.doc-body .toc{display:none;}
+.doc-body .actions{display:none;}
+.doc-body .sec{border:1px solid #ccc;}
+.doc-body details{break-inside:avoid;}
+.doc-body details[open]{background:#fff;}
+.doc-body .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .partbar{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .week .w{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .goal{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.doc-body .prompt{background:#fff;color:#111;border:1px solid #ccc;}
+
+  }
+.doc-body /* ===== PRINT-PDF-OPT v1 · A4 打印 / PDF 统一版式 ===== */
+@page{ size: A4 portrait; margin: 15mm 14mm 16mm 14mm; }
+@media print{.doc-body /* 基础：白底黑字；语法前景色精确输出 */
+  html{ background:#fff !important; color:#111 !important;
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body{background:#fff !important;color:#111 !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+.doc-body{font-size:10pt !important;line-height:1.5 !important}
+.doc-body *{ box-shadow:none !important; text-shadow:none !important; }
+.doc-body .wrap{
+    max-width:none !important; width:auto !important; padding:0 !important; }
+.doc-body .hero .wrap{
+    max-width:none !important; width:auto !important; padding:0 !important; }
+.doc-body .container{
+    max-width:none !important; width:auto !important; padding:0 !important; }
+.doc-body .hero-inner{
+    max-width:none !important; width:auto !important; padding:0 !important; }
+.doc-body .tb-inner{
+    max-width:none !important; width:auto !important; padding:0 !important; }
+.doc-body /* 隐藏纯交互元素（屏幕保留） */
+  .topbar{
+    display:none !important; }
+.doc-body .actions{
+    display:none !important; }
+.doc-body .hero-actions{
+    display:none !important; }
+.doc-body .menu-btn{
+    display:none !important; }
+.doc-body .mainnav{
+    display:none !important; }
+.doc-body .toc{
+    display:none !important; }
+.doc-body .chapnav{
+    display:none !important; }
+.doc-body .copy-btn{
+    display:none !important; }
+.doc-body .prompt-tabs{
+    display:none !important; }
+.doc-body .pt{
+    display:none !important; }
+.doc-body .btn{
+    display:none !important; }
+.doc-body #printBtn{
+    display:none !important; }
+.doc-body #toggleCode{
+    display:none !important; }
+.doc-body .repo-bar .btn{
+    display:none !important; }
+.doc-body /* 封面区：深底改浅底，避免整页墨块与白字丢失 */
+  .hero{ background:#fff !important; color:#111 !important; border:0 !important;
+    border-bottom:1.5px solid #333 !important; padding:0 0 10px !important; margin:0 0 12px !important; }
+.doc-body .hero h1{ font-size:19pt !important; line-height:1.35 !important;
+    color:#111 !important; margin:0 0 4px !important; }
+.doc-body .hero-inner h1{ font-size:19pt !important; line-height:1.35 !important;
+    color:#111 !important; margin:0 0 4px !important; }
+.doc-body .hero h2{ font-size:10.5pt !important; color:#333 !important; margin:0 0 6px !important; }
+.doc-body .hero p.sub{ font-size:10.5pt !important; color:#333 !important; margin:0 0 6px !important; }
+.doc-body .hero-sub{ font-size:10.5pt !important; color:#333 !important; margin:0 0 6px !important; }
+.doc-body .hero b{ color:#333 !important; }
+.doc-body .hero span{ color:#333 !important; }
+.doc-body .hero div{ color:#333 !important; }
+.doc-body .badge{ background:#fff !important; color:#333 !important;
+    border:1px solid #bbb !important; }
+.doc-body .hero-tag{ background:#fff !important; color:#333 !important;
+    border:1px solid #bbb !important; }
+.doc-body .kpi{ background:#fff !important; color:#333 !important;
+    border:1px solid #bbb !important; }
+.doc-body .stats div{ background:#fff !important; color:#333 !important;
+    border:1px solid #bbb !important; }
+.doc-body .kpi b{ color:#111 !important; font-size:12pt !important; }
+.doc-body .stats b{ color:#111 !important; font-size:12pt !important; }
+.doc-body .kpi span{ color:#555 !important; }
+.doc-body .stats span{ color:#555 !important; }
+.doc-body .partbar{ background:#fff !important; color:#111 !important; border:0 !important;
+    border-left:4px solid #2563eb !important; border-bottom:1px solid #ccc !important;
+    border-radius:0 !important; padding:6px 10px !important; margin:14px 0 8px !important;
+    font-size:12pt !important; break-after:avoid; page-break-after:avoid; }
+.doc-body /* 卡片压缩：去圆角、减内边距，避免大片空白 */
+  .sec{ background:#fff !important; border:1px solid #bbb !important;
+    border-radius:0 !important; padding:9px 12px !important; margin:0 0 9px !important; }
+.doc-body .block{ background:#fff !important; border:1px solid #bbb !important;
+    border-radius:0 !important; padding:9px 12px !important; margin:0 0 9px !important; }
+.doc-body .sec > h2{ font-size:13pt !important; color:#111 !important;
+    margin:0 0 4px !important; break-after:avoid; page-break-after:avoid; }
+.doc-body .block-head h2{ font-size:13pt !important; color:#111 !important;
+    margin:0 0 4px !important; break-after:avoid; page-break-after:avoid; }
+.doc-body .sec > .lead{ font-size:9.5pt !important; color:#444 !important;
+    margin:0 0 6px !important; padding-left:0 !important; }
+.doc-body .block-head p{ font-size:9.5pt !important; color:#444 !important;
+    margin:0 0 6px !important; padding-left:0 !important; }
+.doc-body h2{ color:#111 !important; break-after:avoid; page-break-after:avoid; }
+.doc-body h3{ color:#111 !important; break-after:avoid; page-break-after:avoid; }
+.doc-body h4{ color:#111 !important; break-after:avoid; page-break-after:avoid; }
+.doc-body h3.blk{ font-size:11.5pt !important; border-left:3px solid #2563eb !important;
+    padding-left:7px !important; margin:10px 0 4px !important; }
+.doc-body h4.blk{ font-size:10.5pt !important; margin:8px 0 3px !important; }
+.doc-body p{ orphans:2; widows:2; }
+.doc-body li{ orphans:2; widows:2; }
+.doc-body /* 代码：换行优先，杜绝横向截断；保留语法色，注释统一灰 */
+  pre{
+    white-space:pre-wrap !important; word-wrap:break-word !important; word-break:break-word !important;
+    overflow:visible !important; max-width:100% !important;
+    background:#fff !important; color:#111 !important;
+    border:1px solid #bbb !important; border-radius:0 !important;
+    font-size:8.6pt !important; line-height:1.42 !important;
+    margin:5px 0 !important; padding:7px 9px !important; }
+.doc-body .prompt-content code{
+    white-space:pre-wrap !important; word-wrap:break-word !important; word-break:break-word !important;
+    overflow:visible !important; max-width:100% !important;
+    background:#fff !important; color:#111 !important;
+    border:1px solid #bbb !important; border-radius:0 !important;
+    font-size:8.6pt !important; line-height:1.42 !important;
+    margin:5px 0 !important; padding:7px 9px !important; }
+.doc-body .prompt{
+    white-space:pre-wrap !important; word-wrap:break-word !important; word-break:break-word !important;
+    overflow:visible !important; max-width:100% !important;
+    background:#fff !important; color:#111 !important;
+    border:1px solid #bbb !important; border-radius:0 !important;
+    font-size:8.6pt !important; line-height:1.42 !important;
+    margin:5px 0 !important; padding:7px 9px !important; }
+.doc-body .out{
+    white-space:pre-wrap !important; word-wrap:break-word !important; word-break:break-word !important;
+    overflow:visible !important; max-width:100% !important;
+    background:#fff !important; color:#111 !important;
+    border:1px solid #bbb !important; border-radius:0 !important;
+    font-size:8.6pt !important; line-height:1.42 !important;
+    margin:5px 0 !important; padding:7px 9px !important; }
+.doc-body .code-win pre{
+    white-space:pre-wrap !important; word-wrap:break-word !important; word-break:break-word !important;
+    overflow:visible !important; max-width:100% !important;
+    background:#fff !important; color:#111 !important;
+    border:1px solid #bbb !important; border-radius:0 !important;
+    font-size:8.6pt !important; line-height:1.42 !important;
+    margin:5px 0 !important; padding:7px 9px !important; }
+.doc-body /* code 是行内元素，换行后会按行片段绘制边框，打印时必须去掉，避免横线遮挡文字 */
+  pre code{ background:none !important; border:0 !important; padding:0 !important;
+    margin:0 !important; white-space:inherit !important; }
+.doc-body .kw{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .fn{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .st{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .nu{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .co{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .bi{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .c-orange{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .c-red{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .c-blue{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .c-green{
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+.doc-body .co{ color:#6b7280 !important; }
+.doc-body .prompt .pl{ color:#0b5f9e !important; }
+.doc-body .prompt .hl{ color:#0b5f9e !important; }
+.doc-body .out .ol{ color:#333 !important; font-size:8.6pt !important; }
+.doc-body .code-win .cw-bar{ display:none !important; }
+.doc-body .code-caption{ font-size:8.5pt !important; }
+.doc-body /* 表格：跨页重复表头，行不拆分 */
+  table{ width:100% !important; font-size:9pt !important;
+    border:1px solid #bbb !important; margin:6px 0 !important; }
+.doc-body thead{ display:table-header-group; }
+.doc-body tr{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body th{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body td{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body th{ background:#eee !important; color:#111 !important; }
+.doc-body td{ padding:4px 6px !important; border-bottom:1px solid #ccc !important; }
+.doc-body th{ padding:4px 6px !important; border-bottom:1px solid #ccc !important; }
+.doc-body td code{ background:none !important; border:0 !important; color:#111 !important; }
+.doc-body li code{ background:none !important; border:0 !important; color:#111 !important; }
+.doc-body p code{ background:none !important; border:0 !important; color:#111 !important; }
+.doc-body /* 提示框 / 结果框：弱化底色，避免大面积墨块 */
+  .box{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .aihint{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .fix{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .explain{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .answer{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .tip-box{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .ai-note{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .foot-note{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .checklist{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .goal{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .week .w{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .res-item{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .ch{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .proj{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .ai-card{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .sample-card{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .ticket{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .task{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .qa{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .quiz{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .filetag{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .chip{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .sample-tags span{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .ch .meta span{
+    background:#fff !important; color:#222 !important; border:1px solid #ccc !important; }
+.doc-body .box{ border-left:3px solid #555 !important; }
+.doc-body .aihint{ border-left:3px solid #555 !important; }
+.doc-body .fix{ border-left:3px solid #555 !important; }
+.doc-body .explain{ border-left:3px solid #555 !important; }
+.doc-body .tip-box{ border-left:3px solid #555 !important; }
+.doc-body .qa{ border-left:3px solid #555 !important; }
+.doc-body .quiz{ border-left:3px solid #555 !important; }
+.doc-body .week .w.mile{ border-left:3px solid #555 !important; }
+.doc-body .goal{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .week .w{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .ch{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .proj{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .ai-card{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .res-item{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .ticket{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .task{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .checklist{
+    border-radius:0 !important; padding:6px 9px !important; margin:5px 0 !important; }
+.doc-body .box{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .aihint{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .fix{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .explain{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .answer{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .tip-box{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .ai-note{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .foot-note{
+    padding:6px 9px !important; margin:5px 0 !important; font-size:9pt !important; }
+.doc-body .chip{ padding:0 4px !important; font-size:8.5pt !important; }
+.doc-body .filetag{ padding:0 4px !important; font-size:8.5pt !important; }
+.doc-body .sample-tags span{ padding:0 4px !important; font-size:8.5pt !important; }
+.doc-body .ch .meta span{ padding:0 4px !important; font-size:8.5pt !important; }
+.doc-body /* 折叠块：打印时强制展开 */
+  details{ border:1px solid #ccc !important; background:#fff !important; margin:5px 0 !important; }
+.doc-body details:not([open]) > *:not(summary){ display:block !important; }
+.doc-body summary{ background:#fff !important; color:#111 !important; font-size:10.5pt !important;
+    padding:4px 8px !important; cursor:default !important;
+    break-after:avoid; page-break-after:avoid; }
+.doc-body summary::before{ display:none !important; }
+.doc-body /* 分页：仅小组件不拆页；任务卡/结果框/长代码允许跨页，避免整页留白 */
+  .task{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body .ticket{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body details{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body .out{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body .prompt{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body .code-win{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body pre{
+    break-inside:auto !important; page-break-inside:auto !important; }
+.doc-body .box{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .explain{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .fix{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .aihint{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .quiz{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .qa{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .checklist{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .goal{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .week .w{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .step .s{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .ch{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .proj{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .res-item{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .ai-card{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body details > summary{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .kpi{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .stats div{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body footer{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .site-foot{ break-inside:avoid; page-break-inside:avoid; }
+.doc-body .task > .thead{ break-after:avoid; page-break-after:avoid; }
+.doc-body .ticket > .th{ break-after:avoid; page-break-after:avoid; }
+.doc-body summary{ break-after:avoid; page-break-after:avoid; }
+.doc-body /* 链接与页脚：保留版权行 */
+  a{ color:#1a4fa0 !important; text-decoration:none !important; }
+.doc-body footer{ font-size:8.8pt !important; color:#555 !important;
+    border-top:1px solid #bbb !important; padding:8px 0 0 !important;
+    margin-top:12px !important; line-height:1.6 !important; }
+.doc-body .site-foot{ font-size:8.8pt !important; color:#555 !important;
+    border-top:1px solid #bbb !important; padding:8px 0 0 !important;
+    margin-top:12px !important; line-height:1.6 !important; }
+
+}
+
+
+</style>
+</head>
+<body>
+<header class="doc-top">
+  <a class="doc-back" href="index.html"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>返回课程首页</a>
+  <div class="doc-top-title">课程学习指南 · Python 编程基础</div>
+  <nav class="doc-quick" aria-label="配套资源导航">
+    <a href="guide.html">学习指南</a><a href="appendix.html">教材编写提纲</a><a href="source.html">配套源码</a>
+  </nav>
+  <button class="doc-theme" id="themeToggleDoc" type="button" aria-label="切换深浅主题" title="切换主题">
+    <svg class="ic-sun"><use href="#dc-sun"/></svg><svg class="ic-moon"><use href="#dc-moon"/></svg>
+  </button>
+</header>
+<main class="doc-body" data-doc="guide">
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">课程学习指南 · v1.0 · 由《教材编写提纲 v1.3》改写 · 面向学习者</div>
+    <h1>《Python编程基础》课程学习指南</h1>
+    <h2>应用型计算机类专业 · 零基础适用 · 96 学时（一学期 · 16 周 × 6 学时）</h2>
+    <p class="sub">开发环境：<b>PyCharm</b>（社区版 / 教育版） ｜ 代码辅助：<b>Qoder CN</b> ｜ 智能答疑：<b>DeepSeek</b><br>
+      用法：先看<a href="#s3" style="color:#fff;text-decoration:underline;">16 周路线图</a>定节奏，再看<a href="#s4" style="color:#fff;text-decoration:underline;">每章怎么学</a>定动作，遇到问题查<a href="#s10" style="color:#fff;text-decoration:underline;">避坑 FAQ</a></p>
+    <div class="kpis">
+      <div class="kpi"><b>10</b><span>章</span></div>
+      <div class="kpi"><b>16</b><span>周</span></div>
+      <div class="kpi"><b>73</b><span>学习任务</span></div>
+      <div class="kpi"><b>96</b><span>总学时</span></div>
+      <div class="kpi"><b>83</b><span>可运行脚本</span></div>
+      <div class="kpi"><b>8</b><span>段式学习法</span></div>
+    </div>
+    <div class="actions">
+      <button id="toggleAll">全部展开</button>
+      <button id="printBtn">打印 / 导出 PDF</button>
+      <button id="openCh1">从第 1 章开始学</button>
+      <button id="openSite">打开教学网站</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+
+<!-- ============ 一 ============ -->
+<section class="sec" id="s1">
+  <h2><span class="no">一</span>这门课学什么</h2>
+  <p class="lead">先看清终点再出发。这不是一门"背语法"的课，而是一门"每周交付一个能跑的程序"的课——73 个任务、83 段代码，全部来自真实场景。</p>
+
+  <h3 class="blk">1.1 学完这门课，你能做到</h3>
+  <div class="goals">
+    <div class="goal"><b>① 搭好自己的战场<span class="tag">第 1 章</span></b><span>独立安装 Python 与 PyCharm、配置解释器、建项目、跑通第一个程序，看懂第一条报错。</span></div>
+    <div class="goal"><b>② 写会算数的小程序<span class="tag">第 2–3 章</span></b><span>用变量、运算符、分支和循环写出收银计价、成绩判定、猜数字等控制台程序。</span></div>
+    <div class="goal"><b>③ 搞定文本与批量数据<span class="tag">第 4–5 章</span></b><span>清洗报名表、校验手机号、生成通知模板；按场景选用列表、元组、字典、集合。</span></div>
+    <div class="goal"><b>④ 把代码封装起来<span class="tag">第 6 章</span></b><span>用函数、参数、返回值、递归、lambda 重构前面的收银程序，写出能复用的代码。</span></div>
+    <div class="goal"><b>⑤ 让数据存得下、程序崩不了<span class="tag">第 7 章</span></b><span>读写 TXT / CSV / JSON，用 try-except 兜住输入和文件异常，用调试器定位逻辑错误。</span></div>
+    <div class="goal"><b>⑥ 用对象建模现实业务<span class="tag">第 8–9 章</span></b><span>定义类、封装属性、实现继承与多态，拆成模块与包，安装第三方库并打包成 exe。</span></div>
+    <div class="goal"><b>⑦ 独立交付一个完整项目<span class="tag">第 10 章</span></b><span>从需求清单到建模、编码、持久化、测试、打包，走完图书借阅管理系统的 G1–G5 全关卡。</span></div>
+    <div class="goal"><b>⑧ 会用 AI 但不依赖 AI<span class="tag">全程</span></b><span>用 Qoder CN 提速、用 DeepSeek 答疑，能指出 AI 给错在哪，并留下可追溯的使用记录。</span></div>
+  </div>
+
+  <h3 class="blk">1.2 课程地图：6 模块 · 10 章</h3>
+  <table>
+    <tbody><tr><th style="width:118px;">模块</th><th style="width:270px;">章</th><th>这一阶段你会获得的能力</th><th style="width:56px;">学时</th></tr>
+    <tr><td>一 · 启航</td><td>第 1 章 走进 Python：开发环境与智能工具</td><td>会装环境、会建项目、会用 AI 问问题</td><td>6</td></tr>
+    <tr><td rowspan="3">二 · 语言基础</td><td>第 2 章 数据类型、变量与运算符</td><td>数字与文本能算、能输出、能格式化</td><td>8</td></tr>
+    <tr><td>第 3 章 程序流程控制</td><td>用分支与循环表达业务规则</td><td>10</td></tr>
+    <tr><td>第 4 章 字符串与文本处理</td><td>索引、切片、方法、编码与格式化</td><td>8</td></tr>
+    <tr><td rowspan="2">三 · 数据与复用</td><td>第 5 章 组合数据类型</td><td>会管一批数据：四类容器按需选用</td><td>12</td></tr>
+    <tr><td>第 6 章 函数与代码复用</td><td>会封装：参数、返回值、作用域、递归</td><td>10</td></tr>
+    <tr><td>四 · 工程化</td><td>第 7 章 文件操作与异常处理</td><td>存得下、读得回、崩不了</td><td>10</td></tr>
+    <tr><td rowspan="2">五 · 面向对象</td><td>第 8 章 面向对象：类、对象与继承</td><td>会建模、会扩展：抽象成类 + 继承复用</td><td>12</td></tr>
+    <tr><td>第 9 章 模块、包与第三方库</td><td>会组织工程：自建模块、装包、打包交付</td><td>6</td></tr>
+    <tr><td>六 · 综合实战</td><td>第 10 章 图书借阅管理系统</td><td>全流程闭环：需求 → 建模 → 编码 → 测试 → 交付</td><td>14</td></tr>
+    <tr class="totalrow"><td colspan="3">合计</td><td>96</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">1.3 一条案例线，串起整门课</h3>
+  <p class="cm">你不会每章都从零开始。前 9 章沿着<b>「校园超市收银」</b>一条线滚雪球，第 10 章换成<b>「图书借阅管理系统」</b>做终极检验：</p>
+  <table>
+    <tbody><tr><th style="width:120px;">阶段</th><th style="width:250px;">你的程序长成什么样</th><th>用到的新能力</th></tr>
+    <tr><td>第 1–4 章</td><td>从"打印一行"到"格式化购物小票"</td><td>变量、类型、分支、循环、字符串</td></tr>
+    <tr><td>第 5–6 章</td><td>商品清单 + 计价函数 + 统计汇总</td><td>四类容器、函数、递归、lambda</td></tr>
+    <tr><td>第 7 章</td><td>销售记录写入 CSV / JSON，输错不中断</td><td>文件读写、异常处理、调试器</td></tr>
+    <tr><td>第 8–9 章</td><td>商品 / 购物车 / 订单三个类协作，拆成模块打包</td><td>类、封装、继承、多态、第三方库</td></tr>
+    <tr><td>第 10 章</td><td>图书馆借还书系统，含 AI 问答助手</td><td>全部能力 + 工程流程 + AI 集成</td></tr>
+  </tbody></table>
+  <div class="box blue"><b>给你的建议：</b>每一章的源码都在配套项目里保留，<b>不要学完就删</b>。第 6 章的函数化重构、第 9 章的模块化拆分、第 10 章的建模，都会用到你前面写的代码——这就是"项目滚雪球"的用意。</div>
+</section>
+
+<!-- ============ 二 ============ -->
+<section class="sec" id="s2">
+  <h2><span class="no">二</span>开学前准备</h2>
+  <p class="lead">第一次课前把环境装好，能省掉后面 80% 的"不是代码问题"的麻烦。四项准备，每项都有可验收标准。</p>
+
+  <h3 class="blk">2.1 四项准备清单</h3>
+  <table>
+    <tbody><tr><th style="width:44px;">序</th><th style="width:130px;">准备项</th><th>你要做的事</th><th style="width:210px;">验收标准（做到才算装好）</th></tr>
+    <tr><td>1</td><td><b>Python</b></td><td>从 python.org 下载最新稳定版安装；勾选 <code>Add Python to PATH</code>（Windows）。版本以官网为准，不写死小版本号。</td><td>终端输入 <code>python --version</code> 能显示版本号且不报错</td></tr>
+    <tr><td>2</td><td><b>PyCharm</b></td><td>安装社区版或教育版；新建一个项目并配置解释器，让 PyCharm 自动创建虚拟环境。</td><td>能新建 <code>main.py</code>，右键 Run 输出 <code>Hello, Python!</code></td></tr>
+    <tr><td>3</td><td><b>Qoder CN</b></td><td>在 PyCharm 插件市场安装并登录；试着让它补全一段 <code>print()</code> 代码。</td><td>能在编辑器里生成代码，并且你能逐行讲清它写了什么</td></tr>
+    <tr><td>4</td><td><b>DeepSeek</b></td><td>注册网页版账号；准备一个专门的学习用对话，先试问"Python 里变量是什么"。</td><td>能按"贴报错原文 + 相关代码"的方式提问并读懂回答</td></tr>
+  </tbody></table>
+
+  <div class="box green"><b>配套代码怎么用：</b>打开 <code>Python编程基础-配套代码/</code> 目录，<b>每章一个独立 PyCharm 项目</b>（ch01–ch10）。用 PyCharm → File → Open 选择 <code>ch01</code>，右键 <code>src/</code> 下的脚本即可 Run。第 9 章需先执行 <code>pip install -r requirements.txt</code>，未安装时代码会自动降级，课堂照样能演示。</div>
+
+  <h3 class="blk">2.2 第一次课请带上</h3>
+  <ul class="ck">
+    <li>装好并验证过的 Python + PyCharm（现场抽查：现场新建一个文件跑通）</li>
+    <li>一个属于自己的<b>「收错本」</b>——纸质或电子均可，记录你遇到的第一条报错原文和解决办法（任务 1-6 会建）</li>
+    <li>教学网站书签：<code>Python教学网站/index.html</code>（双击本地打开，无需联网）</li>
+    <li>一条自查结论：<b>我能不能在不看答案的情况下，写出 5 行输出自己信息的代码？</b></li>
+  </ul>
+
+  <div class="box"><b>版本问题的正确心态：</b>Python、PyCharm、第三方库和 AI 工具的界面都会更新。本指南只写"以官网最新稳定版为准"，不写死小版本号。遇到界面按钮位置不同，先截图对照，再问 DeepSeek，而不是怀疑自己装错了。</div>
+</section>
+
+<!-- ============ 三 ============ -->
+<section class="sec" id="s3">
+  <h2><span class="no">三</span>16 周学习路线图</h2>
+  <p class="lead">16 周 × 6 学时 = 96 学时，已把 10 章 73 个任务精确摊到每周。下表是你每周的"进度条"，紫色卡片是三个必须停下来验收的里程碑。</p>
+
+  <h3 class="blk">3.1 逐周安排</h3>
+  <table>
+    <tbody><tr><th style="width:52px;">周</th><th style="width:186px;">本周主攻</th><th style="width:132px;">任务进度</th><th>本周结束时你应交付</th></tr>
+    <tr><td><b>W1</b></td><td>第 1 章 环境与 AI 工具</td><td>1-1 → 1-6（6 学时）</td><td>跑通第一个程序；建好收错本；会用两个 AI 工具各做一次</td></tr>
+    <tr><td><b>W2</b></td><td>第 2 章 数据类型与运算</td><td>2-1 → 2-4（6 学时）</td><td>折扣计算器、浮点精度演练、交互收银、格式化小票</td></tr>
+    <tr><td><b>W3</b></td><td>第 2 章收尾 + 第 3 章开局</td><td>2-5 → 2-7（2）<br>3-1 → 3-2（4）</td><td>改错演练 + 命名自查；成绩等级判定器与多分支判断</td></tr>
+    <tr class="totalrow"><td><b>W4</b></td><td>第 3 章 流程控制收尾</td><td>3-3 → 3-8（6 学时）</td><td>乘法表、猜数字游戏、调试器实操、流程改错 <span class="chip p">里程碑 M1</span></td></tr>
+    <tr><td><b>W5</b></td><td>第 4 章 字符串与文本</td><td>4-1 → 4-4（6 学时）</td><td>索引切片、报名表清洗、手机号校验、通知模板</td></tr>
+    <tr><td><b>W6</b></td><td>第 4 章收尾 + 第 5 章开局</td><td>4-5 → 4-6（2）<br>5-1 → 5-2（4）</td><td>编码与字符串改错；一周销售清单与商品增删改查</td></tr>
+    <tr><td><b>W7</b></td><td>第 5 章 组合数据类型</td><td>5-3 → 5-7（6 学时）</td><td>统计排序、推导式、元组配置、成员字典、专业人数统计</td></tr>
+    <tr><td><b>W8</b></td><td>第 5 章收尾 + 第 6 章开局</td><td>5-8 → 5-9（2）<br>6-1 → 6-2（4）</td><td>集合运算与四类容器选用；折扣计算封装成函数</td></tr>
+    <tr class="totalrow"><td><b>W9</b></td><td>第 6 章 函数与复用收尾</td><td>6-3 → 6-7（6 学时）</td><td>可变参数、作用域、递归、lambda；收银系统函数化重构 <span class="chip p">里程碑 M2</span></td></tr>
+    <tr><td><b>W10</b></td><td>第 7 章 文件与异常</td><td>7-1 → 7-4（6 学时）</td><td>文本读写、追加覆盖、CSV 销售表、JSON 存档</td></tr>
+    <tr><td><b>W11</b></td><td>第 7 章收尾 + 第 8 章开局</td><td>7-5 → 7-8（4）<br>8-1（2）</td><td>异常捕获与调试排错；销售记录小程序；第一个商品类</td></tr>
+    <tr><td><b>W12</b></td><td>第 8 章 面向对象</td><td>8-2 → 8-6（6 学时）</td><td>属性方法、购物车类、封装、类属性辨析、继承子类</td></tr>
+    <tr><td><b>W13</b></td><td>第 8 章收尾 + 第 9 章开局</td><td>8-7 → 8-9（4）<br>9-1 → 9-2（2）</td><td>多态、继承 vs 组合、面向对象版收银；import 与模块拆分</td></tr>
+    <tr><td><b>W14</b></td><td>第 9 章收尾 + 第 10 章开局</td><td>9-3 → 9-5（4）<br>10-1 → 10-2（2）</td><td>第三方库、jieba 分词、exe 打包；项目需求清单与领域建模</td></tr>
+    <tr><td><b>W15</b></td><td>第 10 章 综合实战</td><td>10-3 → 10-6（6 学时）</td><td>分层骨架、业务逻辑、JSON 持久化、15 个测试用例全过</td></tr>
+    <tr class="totalrow"><td><b>W16</b></td><td>第 10 章交付与验收</td><td>10-7 → 10-8（6 学时）</td><td>exe + README + 测试报告 + AI 助手 + 《AI 协作复盘》 <span class="chip p">里程碑 M3</span></td></tr>
+  </tbody></table>
+
+  <h3 class="blk">3.2 三个里程碑：到这里必须停一下</h3>
+  <div class="week">
+    <div class="w mile"><div class="h">M1 · 第 4 周末</div><div class="c">会写"有逻辑"的小程序</div><div class="o">不看答案写出成绩判定 + 乘法表；会用调试器单步看循环变量；收错本 ≥ 5 条</div></div>
+    <div class="w mile"><div class="h">M2 · 第 9 周末</div><div class="c">会组织一段像样的代码</div><div class="o">四类容器能按需选；收银程序已函数化；能说清"类与对象"的区别</div></div>
+    <div class="w mile"><div class="h">M3 · 第 16 周末</div><div class="c">能交付一个完整项目</div><div class="o">G1–G5 全部通关；源码零硬编码密钥；能当着老师面讲清自己写的每一行</div></div>
+  </div>
+
+  <h3 class="blk">3.3 学时不同的班怎么走</h3>
+  <table>
+    <tbody><tr><th style="width:130px;">方案</th><th style="width:88px;">总学时</th><th>给你的调整建议</th></tr>
+    <tr><td><b>完整方案</b></td><td>96</td><td>按上面 16 周走，这是本指南的默认节奏。</td></tr>
+    <tr><td>压缩方案</td><td>64</td><td>每周 4 学时：第 4、9 章各压缩 2 学时；第 10 章改为课外项目，课内只讲需求与建模（4 学时）。主线第 1–8 章保留。</td></tr>
+    <tr><td>强化方案</td><td>128</td><td>第 10 章加 12 学时做多轮迭代；另加 20 学时计算机二级 Python 专项训练（选择题 + 操作题）。</td></tr>
+    <tr><td>考证融合</td><td>96</td><td>学时不变，第 3、5、6、7 章的课堂实训换成二级 Python 操作题变式，实训占比提至 75%。</td></tr>
+  </tbody></table>
+</section>
+<!-- ============ 四 ============ -->
+<section class="sec" id="s4">
+  <h2><span class="no">四</span>每章怎么学：8 段式学习法</h2>
+  <p class="lead">全书 10 章正文都用同一个 8 段式结构写成。看懂这张表，你就等于拿到了每一章的"使用说明书"——知道每个板块该花多少力气、做完该留下什么。</p>
+
+  <h3 class="blk">4.1 八个板块，八种动作</h3>
+  <table>
+    <tbody><tr><th style="width:44px;">序</th><th style="width:112px;">板块</th><th>你要做什么</th><th style="width:200px;">做完应该留下什么</th></tr>
+    <tr><td>1</td><td><b>学习目标</b></td><td>课前 2 分钟扫一遍，重点圈出"能独立完成 / 能编写 / 能调试"这类动词——它们是本章的验收口径。</td><td>一句话说清"这章要我交出什么"</td></tr>
+    <tr><td>2</td><td><b>情境导入</b></td><td>读需求工单，用自己的话复述一遍：谁要什么、有什么痛点、最终交付什么。</td><td>能向同桌讲明白本章要解决什么问题</td></tr>
+    <tr><td>3</td><td><b>知识储备</b></td><td>对照语法速查表，把每个最小示例<b>亲手敲一遍</b>，不要只看。只看不敲＝没学。</td><td>能默写本章核心语法格式（不看书写出 3–5 行）</td></tr>
+    <tr><td>4</td><td><b>任务实施</b></td><td>本章主体。每个任务先自己想思路、写 5 分钟，再看书上的代码；跑通后读"重点元素讲解"，做"改错演练"。</td><td>每个任务的代码能独立跑通，并讲清关键行为什么这样写</td></tr>
+    <tr><td>5</td><td><b>课堂实训</b></td><td>当堂做变式任务（改需求 / 改数据 / 加功能），完成后对着<b>验收表自评</b>并逐项勾选自检清单。</td><td>一张自评 ≥ 80 分的验收表 + 勾选完的清单</td></tr>
+    <tr><td>6</td><td><b>AI 加油站</b></td><td>复制本章提示词模板，用 Qoder CN 或 DeepSeek 做进阶作业；<b>必须跑通、读懂、改坏再修好</b>三件事全做。</td><td>一张填好的《AI 使用记录表》</td></tr>
+    <tr><td>7</td><td><b>本章小结</b></td><td>对着知识地图复述一遍；把高频错误清单里的报错原文和自己的收错本对照。</td><td>能脱口说出本章 3 个高频错误及解决办法</td></tr>
+    <tr><td>8</td><td><b>课后习题 + 拓展</b></td><td>基础巩固层必做；能力提升层尽量做；创新拓展层给提示不给答案，作为课程作品候选。</td><td>作业提交记录 +（选做）一份拓展作品</td></tr>
+  </tbody></table>
+
+  <div class="box blue"><b>每段代码都该做到"四可"：</b><b>可运行</b>（复制出来在 PyCharm 里直接跑，不缺 import）→ <b>可解释</b>（能讲清关键行作用）→ <b>可纠错</b>（故意改坏一处，能自己修回来）→ <b>可迁移</b>（换个场景知道改哪几行）。只做到"可运行"是抄，四件都做到才是会。</div>
+
+  <h3 class="blk">4.2 每周节奏建议</h3>
+  <div class="step">
+    <div class="s"><span class="n">课前 20′</span><div class="t">先看目标与工单</div><div class="d">读"学习目标 + 情境导入"，把本章要交付的东西写在本子第一页，带着问题进课堂。</div></div>
+    <div class="s"><span class="n">课中 6 学时</span><div class="t">跟敲 → 自写 → 对答案</div><div class="d">知识储备跟敲最小示例；任务实施先自己写 5 分钟再看书上代码；跑通后做改错演练。</div></div>
+    <div class="s"><span class="n">课后 40′</span><div class="t">变式 + AI + 收错本</div><div class="d">完成课堂实训变式并自评，做一次 AI 加油站，把本周新遇到的报错整理进收错本。</div></div>
+  </div>
+
+  <h3 class="blk">4.3 100 分验收表怎么用</h3>
+  <p class="cm">每章"课堂实训"都配一张 100 分验收表，五个维度大致是：<b>功能完整性 · 代码规范性 · 运行结果正确性 · AI 使用记录 · 自检清单完成度</b>。它是你自评的工具，不是老师专门用来扣分的。</p>
+  <ul class="ck">
+    <li>先自己按表打一遍分，把扣分项标出来</li>
+    <li>扣分在"运行结果"→ 回任务实施重跑对应代码；扣分在"规范"→ 对照本章小结的 PEP 8 提醒</li>
+    <li>自评 ≥ 80 分再提交；低于 80 分说明还有任务没真正跑通，先补再交</li>
+    <li>老师评分与你自评差距超过 10 分时，在收错本上写清楚"我以为会了但其实没懂的点"</li>
+  </ul>
+</section>
+
+<!-- ============ 五 ============ -->
+<section class="sec" id="s5">
+  <h2><span class="no">五</span>双 AI 工具使用手册</h2>
+  <p class="lead">Qoder CN 管"写代码"，DeepSeek 管"想明白"。两条线、三步法、三条红线——本节的可复制提示词模板建议直接收藏。</p>
+
+  <h3 class="blk">5.1 两条线：什么时候用哪个</h3>
+  <table>
+    <tbody><tr><th style="width:118px;">线</th><th style="width:106px;">工具</th><th>它擅长什么</th><th style="width:210px;">典型用法</th></tr>
+    <tr><td><b>代码辅助线</b></td><td><b>Qoder CN</b><br><span class="cm">在 PyCharm 里</span></td><td>代码补全、生成函数骨架、解释选中代码、重构、生成测试、代码评审。</td><td>任务 2-3 让它补一段类型换算示例；任务 6-7 让它给函数写 docstring 并生成测试用例。</td></tr>
+    <tr><td><b>智能答疑线</b></td><td><b>DeepSeek</b><br><span class="cm">在浏览器里</span></td><td>概念类比、报错解析、方案对比、出题自测、提示词优化。</td><td>任务 1-5 解析第一条 Traceback；第 7 章对比 try-except 的几种写法。</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">5.2 三步法：每次用 AI 都按这个节奏</h3>
+  <div class="step">
+    <div class="s"><span class="n">第 1 步</span><div class="t">我先想</div><div class="d">先写下自己的思路或伪代码，明确"我要解决什么"。<b>禁止</b>一上来就把整道题丢给 AI——那样你什么也学不到。</div></div>
+    <div class="s"><span class="n">第 2 步</span><div class="t">AI 帮我</div><div class="d">按本章提示词模板提问，把回答逐行对照自己的思路，标出"看懂了 / 没看懂 / 存疑"三档。</div></div>
+    <div class="s"><span class="n">第 3 步</span><div class="t">我验证</div><div class="d"><b>跑通 + 读懂 + 改坏它</b>，三件全做到才算完成。在记录表写下"哪句 AI 给的不对，我怎么发现的"。</div></div>
+  </div>
+
+  <h3 class="blk">5.3 三条红线</h3>
+  <table>
+    <tbody><tr><th style="width:110px;">红线</th><th>具体要求</th><th style="width:180px;">违反了会怎样</th></tr>
+    <tr><td><b>不代写</b></td><td>AI 只能用来生成片段、解释、找错、出题；整章作业与考核题必须本人独立完成，提交时附思考过程。</td><td>作业退回重做，并在 AI 使用记录表说明原因</td></tr>
+    <tr><td><b>不泄密</b></td><td>不把企业真实数据、个人隐私、未公开题目与答案贴给 AI；实训一律用教材提供的脱敏样例。</td><td>按"数据安全"规范扣分并重写该任务</td></tr>
+    <tr><td><b>不盲信</b></td><td>AI 给的代码必须跑通、必须读懂、必须能改坏再修好。"看起来对"不算对。</td><td>课堂上会做"AI 幻觉辨析"小题，盲信案例当反面教材</td></tr>
+  </tbody></table>
+  <div class="box red"><b>一票否决：</b>课程项目与考核中若发现整段代写、无法解释自己提交的代码、AI 使用记录造假，该次成绩记零并按要求重做。第一次课就会明确告知这条。</div>
+
+  <h3 class="blk">5.4 三个可复制提示词模板</h3>
+  <h4 class="blk">模板 A · 概念听不懂时（DeepSeek）</h4>
+  <div class="prompt">我是一名 Python 零基础学习者，正在学第 X 章的【知识点名称】。
+请用生活中"【我熟悉的事物，比如收银台／快递柜】"的类比解释它，不超过 200 字；
+然后给一个 5 行以内的最小示例代码，逐行加中文注释；
+最后出 2 道题检验我是否真的懂了，先不要给答案。</div>
+
+  <h4 class="blk">模板 B · 报错看不懂时（DeepSeek）</h4>
+  <div class="prompt">我在 PyCharm 运行下面这段代码时报错，请帮我分析。
+【粘贴完整报错原文，从 Traceback 第一行到最后一行】
+【粘贴相关代码，并标注第几行报错】
+请按四步回答：①错误类型是什么 ②用大白话解释原因
+③给出修改后的代码 ④以后怎么避免同类错误。
+不要只说"检查一下语法"。</div>
+
+  <h4 class="blk">模板 C · 代码写完了想变好时（Qoder CN）</h4>
+  <div class="prompt">请对我选中的这段代码做评审，只做以下四件事：
+①标出可能在输入异常时崩溃的行；
+②指出不符合 PEP 8 命名的地方；
+③给出改进后的完整代码（保留我原来的变量命名习惯）；
+④用三句话说明你改了什么、为什么改。
+不要重写整个文件的架构。</div>
+
+  <h3 class="blk">5.5 《AI 使用记录表》怎么填</h3>
+  <p class="cm">每章"课堂实训"都要附一张。七个字段：<code>任务编号 | 使用工具 | 我提的问题 | AI 给出的关键内容 | 我如何验证 | 发现的问题 | 结论</code>。下面是第 2 章的真实填写示例：</p>
+  <table>
+    <tbody><tr><th style="width:96px;">字段</th><th>填写示例（任务 2-2 浮点精度）</th></tr>
+    <tr><td>任务编号</td><td>2-2</td></tr>
+    <tr><td>使用工具</td><td>DeepSeek</td></tr>
+    <tr><td>我提的问题</td><td>为什么 0.1 + 0.2 不等于 0.3？用模板 B 贴了报错与代码</td></tr>
+    <tr><td>AI 给出的关键内容</td><td>二进制无法精确表示十进制小数；建议用 <code>Decimal</code> 并传字符串</td></tr>
+    <tr><td>我如何验证</td><td>跑通了两种写法；把 <code>Decimal('0.1')</code> 改成 <code>Decimal(0.1)</code> 后又错了，才明白必须传字符串</td></tr>
+    <tr><td>发现的问题</td><td>直接把浮点数传给 Decimal 仍然是近似值，AI 第一次没强调这一点</td></tr>
+    <tr><td>结论</td><td><b>改一改用</b>：必须写 <code>Decimal('0.1')</code>，不能用 <code>Decimal(0.1)</code></td></tr>
+  </tbody></table>
+
+  <h3 class="blk">5.6 报错四步法（收错本的标准写法）</h3>
+  <div class="step">
+    <div class="s"><span class="n">第 1 步</span><div class="t">读最后一行</div><div class="d">先看 <code>Traceback</code> 最后一行的错误类型与描述，例如 <code>ZeroDivisionError: division by zero</code>。</div></div>
+    <div class="s"><span class="n">第 2 步</span><div class="t">往上找自己的代码</div><div class="d">报错位置常在"最后一行属于你的代码"附近，不一定就是 Traceback 的最后一行。</div></div>
+    <div class="s"><span class="n">第 3 步</span><div class="t">先自己猜，再问 AI</div><div class="d">写下你的猜测，再用模板 B 把报错原文和相关代码一起贴给 DeepSeek。</div></div>
+    <div class="s"><span class="n">第 4 步</span><div class="t">记进收错本</div><div class="d">固定四栏：报错原文 / 原因 / 解决 / 对应章节。每周翻一次，期末就是最好的复习资料。</div></div>
+  </div>
+</section>
+<!-- ============ 六 ============ -->
+<section class="sec" id="s6">
+  <h2><span class="no">六</span>分章学习路径</h2>
+  <p class="lead">10 章逐章展开：学完能做什么、重点与难点、最容易踩的坑、过关标准、任务地图和配套资源。点开你正在学的那一章即可。</p>
+
+  <details open><summary>第 1 章 走进 Python：开发环境与智能工具 <span class="chip">6 学时</span><span class="chip b">任务 6 个</span><span class="chip t">第 1–4 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>独立装好 Python 与 PyCharm、配置解释器、跑通第一个程序；用 Qoder CN 生成并读懂代码；用 DeepSeek 解析第一条 Traceback；建起自己的收错本。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>Python 安装与 PATH 验证；PyCharm 项目与解释器配置；<code>print()</code> 出参；注释与命名；AI 三步法入门</td></tr>
+      <tr><td><b>难点提示</b></td><td>"虚拟环境"先会用即可，不深究原理；报错不要怕，<code>Traceback</code> 最后一行才是错误类型</td></tr>
+      <tr><td><b>易踩坑</b></td><td>Windows 安装时忘记勾选 <code>Add Python to PATH</code>；在错误目录建项目导致找不到脚本；把整道题直接丢给 AI</td></tr>
+      <tr><td><b>过关标准</b></td><td>终端 <code>python --version</code> 正常；信息卡能输出；收错本写下第一条记录</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>1-1 安装 Python 并验证环境 ｜ 1-2 安装 PyCharm 并跑通第一个项目 ｜ 1-3 输出社团成员信息卡 ｜ 1-4 Qoder CN 生成并读懂代码 ｜ 1-5 DeepSeek 解析第一个报错 ｜ 1-6 建立个人收错本</p>
+    <a class="linkbtn" href="player.html#ch1/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch01-README.md">💻 打开项目 ch01</a>
+  </div></details>
+
+  <details><summary>第 2 章 数据类型、变量与运算符 <span class="chip">8 学时</span><span class="chip b">任务 7 个</span><span class="chip p">体例样板</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>用变量表示商品与价格，做折扣计算；处理 <code>input()</code> 输入的字符串并转换类型；用 f-string 打印格式化的购物小票；看懂并避开浮点精度坑。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>变量与四种基本类型；算术 / 比较 / 逻辑 / 赋值运算符；运算符优先级；类型转换；f-string 格式化；PEP 8 命名</td></tr>
+      <tr><td><b>难点提示</b></td><td><code>0.1 + 0.2 = 0.30000000000000004</code> 是二进制表示问题，不是 Python 的 bug；金额精确计算用 <code>Decimal('0.1')</code>（必须传字符串）</td></tr>
+      <tr><td><b>易踩坑</b></td><td><code>input()</code> 返回字符串直接参与加法会拼接；<code>type()</code> 与 <code>int()</code> 混淆；变量名用中文拼音缩写看不懂；<code>2**3</code> 与 <code>^</code> 搞混</td></tr>
+      <tr><td><b>过关标准</b></td><td>小票金额与格式正确；能解释任务 2-1 为何出现 <code>57.60000000000001</code>；命名自查表全过</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>2-1 商品价格与折扣计算器 ｜ 2-2 浮点精度翻车演练 ｜ 2-3 控制台人机交互收银 ｜ 2-4 购物小票自动生成 ｜ 2-5 运算符优先级改错 ｜ 2-6 布尔值与条件表达 ｜ 2-7 命名与注释规范自查</p>
+    <a class="linkbtn" href="player.html#ch2/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch02-README.md">💻 打开项目 ch02</a>
+  </div></details>
+
+  <details><summary>第 3 章 程序流程控制 <span class="chip">10 学时</span><span class="chip b">任务 8 个</span><span class="chip t">第 3–4 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>用分支表达成绩等级和业务规则；用循环做累加、乘法表和图案打印；用 <code>break/continue</code> 控制流程；用 PyCharm 调试器单步观察循环变量。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td><code>if/elif/else</code> 多分支；<code>for</code> 与 <code>while</code>；<code>range()</code>；嵌套循环；调试器断点与单步</td></tr>
+      <tr><td><b>难点提示</b></td><td>边界值（<code>&gt;=60</code> 还是 <code>&gt;60</code>）决定对错；嵌套超过三层就该考虑拆函数（第 6 章）</td></tr>
+      <tr><td><b>易踩坑</b></td><td>缩进不一致导致 <code>IndentationError</code>；<code>=</code> 与 <code>==</code> 混用；<code>range(1,10)</code> 少算一个 10；<code>while</code> 忘记更新条件造成死循环</td></tr>
+      <tr><td><b>过关标准</b></td><td>成绩判定、乘法表、猜数字三个程序不看答案能写出；能用调试器指出循环变量在哪一步变了</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>3-1 成绩等级判定器 ｜ 3-2 分支嵌套与多条件 ｜ 3-3 累加与乘法口诀表 ｜ 3-4 素数判断与图案打印 ｜ 3-5 连续查询菜单 ｜ 3-6 PyCharm 调试器看懂循环 ｜ 3-7 随机数与猜数字 ｜ 3-8 流程控制改错演练</p>
+    <a class="linkbtn" href="player.html#ch3/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch03-README.md">💻 打开项目 ch03</a>
+  </div></details>
+
+  <details><summary>第 4 章 字符串与文本处理 <span class="chip">8 学时</span><span class="chip b">任务 6 个</span><span class="chip t">第 5–6 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>用索引与切片提取字段；用 <code>strip/replace/split</code> 清洗报名表；校验并提取手机号；用模板批量生成通知文本；理解 UTF-8 编码。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>字符串索引与切片（左闭右开）；常用方法链；<code>f-string</code> 与 <code>format</code>；<code>encode/decode</code>；字符串不可变</td></tr>
+      <tr><td><b>难点提示</b></td><td>切片 <code>s[1:4]</code> 不含下标 4；字符串不可变，所有"修改"其实都是生成新字符串</td></tr>
+      <tr><td><b>易踩坑</b></td><td>下标越界 <code>IndexError</code>；写 <code>s[0]='x'</code> 报 <code>TypeError</code>；Windows 与 UTF-8 编码不一致导致乱码</td></tr>
+      <tr><td><b>过关标准</b></td><td>报名表清洗结果无多余空格；手机号校验能识别 11 位数字；通知模板批量生成正确</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>4-1 索引与切片练习 ｜ 4-2 报名表文本清洗 ｜ 4-3 手机号格式校验与提取 ｜ 4-4 通知模板批量生成 ｜ 4-5 文本统计与编码演练 ｜ 4-6 字符串综合改错演练</p>
+    <a class="linkbtn" href="player.html#ch4/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch04-README.md">💻 打开项目 ch04</a>
+  </div></details>
+
+  <details><summary>第 5 章 组合数据类型：列表、元组、字典与集合 <span class="chip">12 学时</span><span class="chip b">任务 9 个</span><span class="chip t">第 6–8 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>用列表管理一周销售数据并增删改查；用字典按姓名或编号取值；用集合去重并做交并差；面对具体问题时能选对容器。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>列表增删改查与排序；元组不可变；字典键值与遍历；集合去重与运算；列表推导式；四类容器选用</td></tr>
+      <tr><td><b>难点提示</b></td><td>推导式不要超过一层，否则可读性反而不如循环；字典取值用 <code>get()</code> 比直接 <code>[]</code> 更安全</td></tr>
+      <tr><td><b>易踩坑</b></td><td><code>list1 = list2</code> 是同一个对象的两个名字；字典访问不存在的键报 <code>KeyError</code>；用列表做成员判断比集合慢</td></tr>
+      <tr><td><b>过关标准</b></td><td>任务 5-9 能说清"什么场景用哪类容器，为什么"，而不只是把代码跑通</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>5-1 一周销售清单 ｜ 5-2 商品增删改查 ｜ 5-3 销售额统计与排序 ｜ 5-4 列表推导式入门 ｜ 5-5 元组与不可变配置 ｜ 5-6 成员档案字典 ｜ 5-7 专业人数统计 ｜ 5-8 集合去重与交并差 ｜ 5-9 四类容器对比选用综合</p>
+    <a class="linkbtn" href="player.html#ch5/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch05-README.md">💻 打开项目 ch05</a>
+  </div></details>
+
+  <details><summary>第 6 章 函数与代码复用 <span class="chip">10 学时</span><span class="chip b">任务 7 个</span><span class="chip t">第 8–9 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>把折扣计算封装成函数；用参数与返回值传递数据；理解作用域与 <code>global</code>；写递归和 <code>lambda</code>；把前几章的收银程序整体重构成函数版。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td><code>def</code> 与调用；形参与实参；默认参数与可变参数；<code>return</code>；作用域；递归基线条件；<code>lambda</code>；docstring</td></tr>
+      <tr><td><b>难点提示</b></td><td>递归必须有基线条件，否则 <code>RecursionError</code>；<code>global</code> 尽量少用，能用返回值就别用全局</td></tr>
+      <tr><td><b>易踩坑</b></td><td>函数忘了 <code>return</code> 拿到 <code>None</code>；默认参数用了可变对象；递归条件写反；把 <code>print()</code> 当成 <code>return</code></td></tr>
+      <tr><td><b>过关标准</b></td><td>收银系统函数化重构完成，每个函数有 docstring，且能说清函数的输入与输出</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>6-1 折扣计算封装成函数 ｜ 6-2 参数传递与返回值 ｜ 6-3 可变参数与购物车升级 ｜ 6-4 作用域与 global 演练 ｜ 6-5 递归入门 ｜ 6-6 lambda 与排序键 ｜ 6-7 收银系统函数化重构</p>
+    <a class="linkbtn" href="player.html#ch6/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch06-README.md">💻 打开项目 ch06</a>
+  </div></details>
+
+  <details><summary>第 7 章 文件操作与异常处理 <span class="chip">10 学时</span><span class="chip b">任务 8 个</span><span class="chip t">第 10–11 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>把销售记录写入 TXT / CSV / JSON 并读回；用 <code>with</code> 自动管理文件；用 <code>try-except-else-finally</code> 兜住输入和文件异常；用调试器做综合排错。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td><code>open()</code> 与 <code>with</code>；读写模式；CSV 与 JSON；<code>try-except-else-finally</code>；主动 <code>raise</code>；自定义异常</td></tr>
+      <tr><td><b>难点提示</b></td><td>先做到"存得下、读得回"，再做到"崩不了"；<code>except</code> 不要写得太宽，否则把真正的 bug 吞掉</td></tr>
+      <tr><td><b>易踩坑</b></td><td>忘记 <code>encoding='utf-8'</code> 导致中文乱码；读写模式用错覆盖原文件；<code>finally</code> 里的 <code>return</code> 会吞掉异常</td></tr>
+      <tr><td><b>过关标准</b></td><td>销售记录管理小程序能连续运行多次不丢数据；故意输错时能给出友好提示而不崩溃</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>7-1 写入并读取销售记录 ｜ 7-2 追加与覆盖演练 ｜ 7-3 CSV 销售表读写 ｜ 7-4 JSON 存档 ｜ 7-5 捕获输入与文件异常 ｜ 7-6 else/finally 与主动抛异常 ｜ 7-7 PyCharm 调试器综合排错 ｜ 7-8 销售记录管理小程序</p>
+    <a class="linkbtn" href="player.html#ch7/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch07-README.md">💻 打开项目 ch07</a>
+  </div></details>
+
+  <details><summary>第 8 章 面向对象：类、对象与继承 <span class="chip">12 学时</span><span class="chip b">任务 9 个</span><span class="chip t">第 11–13 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>定义商品类和购物车类；用 <code>self</code> 与 <code>__init__</code> 管理属性；用 <code>@property</code> 做封装；用继承与重写实现打折商品和多态。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>类与对象；<code>__init__</code> 与 <code>self</code>；实例方法；<code>@property</code>；类属性与实例属性；继承与 <code>super()</code>；方法重写与多态</td></tr>
+      <tr><td><b>难点提示</b></td><td><code>self</code> 就是"这个对象自己"；类属性被所有实例共享，改一处全变；继承和组合没有绝对优劣，看"是……"还是"有……"</td></tr>
+      <tr><td><b>易踩坑</b></td><td>定义方法忘记写 <code>self</code>；把类属性当实例属性改；<code>super()</code> 漏传参数；为了继承而继承</td></tr>
+      <tr><td><b>过关标准</b></td><td>商品、购物车、订单三个类能协作跑通；能说清"继承 vs 组合"各适合什么场景</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>8-1 定义第一个类：商品类 ｜ 8-2 属性与方法实战 ｜ 8-3 购物车类的设计 ｜ 8-4 封装与 @property ｜ 8-5 类属性与实例属性辨析 ｜ 8-6 商品父类与打折商品子类 ｜ 8-7 方法重写实现多态 ｜ 8-8 继承 vs 组合的取舍 ｜ 8-9 面向对象版收银系统</p>
+    <a class="linkbtn" href="player.html#ch8/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch08-README.md">💻 打开项目 ch08</a>
+  </div></details>
+
+  <details><summary>第 9 章 模块、包与第三方库 <span class="chip">6 学时</span><span class="chip b">任务 5 个</span><span class="chip t">第 13–14 周</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>用三种 <code>import</code> 写法；把收银系统拆成多个模块；用 <code>pip</code> 安装第三方库并用 <code>jieba</code> 做中文分词；用 PyInstaller 打包成 exe。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td><code>import</code> 三种写法；模块与包；<code>__name__ == '__main__'</code>；<code>pip</code> 与 <code>requirements.txt</code>；jieba；PyInstaller</td></tr>
+      <tr><td><b>难点提示</b></td><td>模块名不要和标准库重名（比如 <code>random.py</code>）；打包前先确认脚本在源码模式下能跑通</td></tr>
+      <tr><td><b>易踩坑</b></td><td>循环导入导致 <code>ImportError</code>；<code>pip</code> 装到了另一个 Python 环境；打包后找不到数据文件</td></tr>
+      <tr><td><b>过关标准</b></td><td>收银系统已拆成模块且能运行；生成的 exe 在未装 Python 的机器上可打开（或提供截图证明）</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>9-1 三种 import 写法对照 ｜ 9-2 把收银系统拆成模块 ｜ 9-3 安装并使用第三方库 ｜ 9-4 用 jieba 做第一次中文分词 ｜ 9-5 PyInstaller 打包交付</p>
+    <a class="linkbtn" href="player.html#ch9/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch09-README.md">💻 打开项目 ch09</a>
+  </div></details>
+
+  <details><summary>第 10 章 综合实战：图书借阅管理系统 <span class="chip">14 学时</span><span class="chip b">任务 8 个</span><span class="chip r">全书唯一项目</span></summary>
+  <div class="dbody">
+    <p class="cm"><b>学完你能</b>独立走完需求 → 建模 → 编码 → 持久化 → 测试 → 交付全流程，并集成一个必做的 AI 问答助手（任务 10-8）。</p>
+    <table>
+      <tbody><tr><th style="width:96px;">维度</th><th>内容</th></tr>
+      <tr><td><b>本章重点</b></td><td>需求清单与验收标准；领域建模；model/service 分层；JSON 持久化；单元测试；打包交付；AI API 集成与密钥安全</td></tr>
+      <tr><td><b>难点提示</b></td><td>先写需求再写代码；类职责要单一；对象与 JSON 互转时先定义好数据结构</td></tr>
+      <tr><td><b>易踩坑</b></td><td>把 API 密钥硬编码进源码（G5 直接不通过）；测试只测正常输入不测边界；README 写得太简略导致别人跑不起来</td></tr>
+      <tr><td><b>过关标准</b></td><td>G1–G5 全通关；10 个单元测试全过；AI 助手未配置密钥时能自动降级为本地模拟</td></tr>
+    </tbody></table>
+    <p class="cm"><b>任务地图</b>10-1 需求分析与功能清单 ｜ 10-2 需求分析与领域建模 ｜ 10-3 实体类与分层骨架 ｜ 10-4 业务逻辑实现 ｜ 10-5 数据持久化 ｜ 10-6 测试与缺陷修复 ｜ 10-7 打包交付与验收 ｜ <b>10-8 AI 问答助手（必做）</b></p>
+    <a class="linkbtn" href="player.html#ch10/s1">📖 打开正文</a><a class="linkbtn g" href="assets/readme/ch10-README.md">💻 打开项目 ch10</a>
+  </div></details>
+</section>
+
+<!-- ============ 七 ============ -->
+<section class="sec" id="s7">
+  <h2><span class="no">七</span>综合实战通关指南</h2>
+  <p class="lead">全书只有一个综合项目——第 10 章图书借阅管理系统，14 学时、8 轮迭代。每轮都要交出下一轮要用的东西，不能跳步。</p>
+
+  <h3 class="blk">7.1 八轮迭代：每轮交什么</h3>
+  <table>
+    <tbody><tr><th style="width:62px;">迭代</th><th style="width:170px;">做什么</th><th>交付物（下一轮的输入）</th></tr>
+    <tr><td>10-1</td><td>需求分析与功能清单</td><td>≥ 8 条带验收标准的功能用例 + 程序结构草图</td></tr>
+    <tr><td>10-2</td><td>需求分析与领域建模</td><td>Book / Reader / Record 三个类的职责说明 + 类关系图</td></tr>
+    <tr><td>10-3</td><td>实体类与分层骨架</td><td>三个实体类 + model/service/data 目录 + 能跑通的主菜单</td></tr>
+    <tr><td>10-4</td><td>业务逻辑实现</td><td>借书 / 还书 / 查询功能 + 业务规则校验 + 异常处理</td></tr>
+    <tr><td>10-5</td><td>数据持久化</td><td>对象与 JSON 互转 + 启动加载 + 退出保存，重启不丢数据</td></tr>
+    <tr><td>10-6</td><td>测试与缺陷修复</td><td>15 个用例全过 + 四组缺陷注入实验记录</td></tr>
+    <tr><td>10-7</td><td>打包交付与验收</td><td>exe + 数据文件 + README + 测试报告 + 验收清单</td></tr>
+    <tr><td><b>10-8</b></td><td><b>AI 问答助手（必做）</b></td><td>可运行的问答模块 + 《AI 协作复盘》+ 零硬编码密钥证明</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">7.2 五道关卡：没过别往下走</h3>
+  <table>
+    <tbody><tr><th style="width:100px;">关口</th><th>出口标准</th><th style="width:166px;">不达标怎么办</th></tr>
+    <tr><td><b>G1 需求关</b></td><td>功能清单 ≥ 8 条，每条都有验收标准；你能复述需求无误</td><td>退回重写需求清单</td></tr>
+    <tr><td><b>G2 设计关</b></td><td>类 / 模块职责说明完整；能说清数据怎么存</td><td>找老师带着改设计图</td></tr>
+    <tr><td><b>G3 编码关</b></td><td>核心功能可运行；代码无占位、无裸奔输入</td><td>结对补全，禁止照抄</td></tr>
+    <tr><td><b>G4 测试关</b></td><td>15 个用例全过；至少 3 个边界用例</td><td>补用例再测</td></tr>
+    <tr><td><b>G5 交付关</b></td><td>README + 运行截图 + exe / 脚本 + 《AI 协作复盘》齐备；<b>AI 助手可运行且源码零硬编码密钥</b></td><td>材料不齐或发现硬编码密钥，不通过</td></tr>
+  </tbody></table>
+
+  <div class="box red"><b>密钥安全（10-8 必做项的硬要求）：</b>密钥一律从环境变量 <code>DEEPSEEK_API_KEY</code> 读取，<b>严禁写进源码</b>。未配置时程序自动降级为本地模拟回答——这样即使课堂无网络、没有密钥，也能完整演示。提交前用搜索确认源码里没有 <code>sk-</code> 开头的字符串。</div>
+
+  <h3 class="blk">7.3 最终交付清单</h3>
+  <ul class="ck">
+    <li>可运行程序（exe 或源码 + 启动说明）</li>
+    <li>数据文件（脱敏样例，不含任何真实个人信息）</li>
+    <li>README.md：环境要求、安装步骤、功能列表、运行截图</li>
+    <li>测试报告：15 个用例的执行结果 + 至少 3 个边界用例</li>
+    <li>验收清单：G1–G5 逐项打勾</li>
+    <li>《AI 协作复盘》：四段结构完整，含"发现 AI 错误并验证"的具体证据</li>
+    <li>密钥安全自查：源码零硬编码密钥，环境变量用法说明写进 README</li>
+  </ul>
+</section>
+<!-- ============ 八 ============ -->
+<section class="sec" id="s8">
+  <h2><span class="no">八</span>考核与成绩怎么算</h2>
+  <p class="lead">过程性评价为主、终结性评价为辅。简单说：<b>每周都交东西，最后才不慌</b>。AI 使用诚信单独占分，且有明确红线。</p>
+
+  <table>
+    <tbody><tr><th style="width:132px;">评价项</th><th style="width:74px;">占比</th><th>看什么</th><th style="width:166px;">评分依据</th></tr>
+    <tr><td><b>课堂实训</b></td><td><b>30%</b></td><td>每章变式任务的验收标准达成情况 + 自检清单 + AI 使用记录表</td><td>任务卡 + 验收表</td></tr>
+    <tr><td><b>项目实战</b></td><td><b>30%</b></td><td>第 10 章 G1–G5 通关情况与 8 轮迭代产出（含必做 AI 助手）</td><td>项目验收清单</td></tr>
+    <tr><td>课后作业</td><td>10%</td><td>基础巩固层完成情况；能力提升与创新拓展为加分项</td><td>作业批改记录</td></tr>
+    <tr><td>AI 协作复盘</td><td>10%</td><td>四段结构完整性；"发现 AI 错误并验证"的具体证据</td><td>复盘报告</td></tr>
+    <tr><td>期末考核</td><td>20%</td><td>理论选择 / 判断 + 操作题（在 PyCharm 环境完成）</td><td>期末试卷</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">8.1 怎么把分拿稳</h3>
+  <ul class="ck">
+    <li><b>课堂实训 30%</b>：每章都交，别攒到最后。自评表 + 自检清单 + AI 记录表三样齐了再提交</li>
+    <li><b>项目实战 30%</b>：跟着 10-1 → 10-8 逐轮交，每轮产出是下一轮输入，跳步会返工</li>
+    <li><b>AI 复盘 10%</b>：关键是写出"AI 哪句不对、我怎么发现的"，泛泛写"AI 帮我写了代码"不得分</li>
+    <li><b>期末 20%</b>：操作题在 PyCharm 里完成，平时按 8 段式跟敲过的话不需要额外突击</li>
+  </ul>
+
+  <div class="box red"><b>一票否决项：</b>课程项目与考核中若发现整段代写、无法解释自己提交的代码、AI 使用记录造假，该次成绩记零并按要求重做。这条在第一次课就会明确告知。</div>
+</section>
+
+<!-- ============ 九 ============ -->
+<section class="sec" id="s9">
+  <h2><span class="no">九</span>学习资源地图</h2>
+  <p class="lead">本指南的所有资源都在同一目录下，本地直接打开即可，不需要服务器。建议把教学网站设为浏览器书签。</p>
+
+  <h3 class="blk">9.1 十章正文（8 段式完整内容）</h3>
+  <table>
+    <tbody><tr><th style="width:54px;">章</th><th style="width:290px;">标题</th><th>正文文件</th><th style="width:130px;">代码项目</th></tr>
+    <tr><td>1</td><td>走进 Python：开发环境与智能工具</td><td><a class="linkbtn" href="player.html#ch1/s1">打开第 1 章</a></td><td><a class="linkbtn g" href="assets/readme/ch01-README.md">ch01</a></td></tr>
+    <tr><td>2</td><td>数据类型、变量与运算符</td><td><a class="linkbtn" href="player.html#ch2/s1">打开第 2 章</a></td><td><a class="linkbtn g" href="assets/readme/ch02-README.md">ch02</a></td></tr>
+    <tr><td>3</td><td>程序流程控制</td><td><a class="linkbtn" href="player.html#ch3/s1">打开第 3 章</a></td><td><a class="linkbtn g" href="assets/readme/ch03-README.md">ch03</a></td></tr>
+    <tr><td>4</td><td>字符串与文本处理</td><td><a class="linkbtn" href="player.html#ch4/s1">打开第 4 章</a></td><td><a class="linkbtn g" href="assets/readme/ch04-README.md">ch04</a></td></tr>
+    <tr><td>5</td><td>组合数据类型</td><td><a class="linkbtn" href="player.html#ch5/s1">打开第 5 章</a></td><td><a class="linkbtn g" href="assets/readme/ch05-README.md">ch05</a></td></tr>
+    <tr><td>6</td><td>函数与代码复用</td><td><a class="linkbtn" href="player.html#ch6/s1">打开第 6 章</a></td><td><a class="linkbtn g" href="assets/readme/ch06-README.md">ch06</a></td></tr>
+    <tr><td>7</td><td>文件操作与异常处理</td><td><a class="linkbtn" href="player.html#ch7/s1">打开第 7 章</a></td><td><a class="linkbtn g" href="assets/readme/ch07-README.md">ch07</a></td></tr>
+    <tr><td>8</td><td>面向对象：类、对象与继承</td><td><a class="linkbtn" href="player.html#ch8/s1">打开第 8 章</a></td><td><a class="linkbtn g" href="assets/readme/ch08-README.md">ch08</a></td></tr>
+    <tr><td>9</td><td>模块、包与第三方库</td><td><a class="linkbtn" href="player.html#ch9/s1">打开第 9 章</a></td><td><a class="linkbtn g" href="assets/readme/ch09-README.md">ch09</a></td></tr>
+    <tr><td>10</td><td>综合实战：图书借阅管理系统</td><td><a class="linkbtn" href="player.html#ch10/s1">打开第 10 章</a></td><td><a class="linkbtn g" href="assets/readme/ch10-README.md">ch10</a></td></tr>
+  </tbody></table>
+
+  <h3 class="blk">9.2 其他资源</h3>
+  <table>
+    <tbody><tr><th style="width:180px;">资源</th><th>用途与打开方式</th></tr>
+    <tr><td><b>教学网站</b></td><td><a class="linkbtn" href="index.html">打开 index.html</a> 首页含 10 章卡片导航、代码项目索引、可复制的双 AI 提示词库</td></tr>
+    <tr><td><b>配套代码仓库</b></td><td><a class="linkbtn g" href="assets/readme/README.md">打开 README</a> 10 个独立 PyCharm 项目，83 个脚本全部实跑通过，源码与正文逐字符一致</td></tr>
+    <tr><td><b>教材编写提纲</b></td><td><a class="linkbtn" href="appendix.html">打开提纲</a> 教师 / 编写组视角的全书结构、学时、质控口径（学生一般不需要）</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 十 ============ -->
+<section class="sec" id="s10">
+  <h2><span class="no">十</span>常见问题与避坑</h2>
+  <p class="lead">这些是零基础学习者最常卡住的地方。先看 FAQ，再看高频错误速查表——大多数问题不用等老师。</p>
+
+  <h3 class="blk">10.1 十个常见问题</h3>
+  <div class="qa"><div class="q">Q1：完全没有编程基础，能跟上吗？</div><div class="a">能。课程定位就是零基础，第 1 章从安装软件讲起。关键是<b>每周跟敲代码</b>，只看不敲一定掉队。</div></div>
+  <div class="qa"><div class="q">Q2：报错全是英文，看不懂怎么办？</div><div class="a">不用逐字翻译。按第 5.6 节报错四步法：先看最后一行错误类型，再往上找自己的代码，再用模板 B 问 DeepSeek。收错本记满 10 条后，你会发现报错就那几种。</div></div>
+  <div class="qa"><div class="q">Q3：可以直接抄书上的代码吗？</div><div class="a">抄一遍是起点，不是终点。要做到"四可"：可运行、可解释、可纠错、可迁移。考核题必须独立写，抄了也过不了 G3 编码关。</div></div>
+  <div class="qa"><div class="q">Q4：Qoder CN 和 DeepSeek 到底用哪个？</div><div class="a">写代码、补代码、改代码找 Qoder CN；概念不懂、报错看不懂、想对比方案找 DeepSeek。两条线都要先"我自己想"，再让 AI 帮。</div></div>
+  <div class="qa"><div class="q">Q5：AI 给的代码跑不通，反复问还是不对？</div><div class="a">别重复原问题。把<b>新的报错原文</b>和<b>修改后的代码</b>一起贴回去，并说明"我按你说的改了，现在报这个错"。同时自己先猜一个原因——猜的过程才是学习。</div></div>
+  <div class="qa"><div class="q">Q6：学完第几章能开始做项目？</div><div class="a">第 7 章后可以写小工具（销售记录管理），第 9 章后技术基础齐了，第 10 章正式做完整项目。前面每章的收银代码要留着，第 6、9 章会重构它们。</div></div>
+  <div class="qa"><div class="q">Q7：要不要考计算机二级 Python？</div><div class="a">不强制，但推荐。第 3、5、6、7 章的课堂实训就是二级操作题变式；128 学时强化方案含 20 学时专项训练。跟着课程走，考证不用另起炉灶。</div></div>
+  <div class="qa"><div class="q">Q8：源码找不到了 / 不知道脚本放哪？</div><div class="a">配套代码每章一个项目目录（<code>ch01</code>–<code>ch10</code>），源码在 <code>src/</code> 下，每个目录的 README 有完整目录结构。用 PyCharm → File → Open 打开项目即可。</div></div>
+  <div class="qa"><div class="q">Q9：能完全自学吗？</div><div class="a">可以。按第 3 节 16 周路线图推进，每章按第 4 节 8 段式学习，代码对照配套项目。但课堂实训的自评和 AI 复盘建议照做——那是检验"真会了"的关键。</div></div>
+  <div class="qa"><div class="q">Q10：导出 PDF 后代码颜色会丢吗？</div><div class="a">不会。着色是直接写进 HTML 的静态标签，不靠运行时脚本，打印和导出 PDF 都会保留颜色。</div></div>
+
+  <h3 class="blk">10.2 高频错误速查表</h3>
+  <table>
+    <tbody><tr><th style="width:280px;">报错原文</th><th style="width:230px;">常见原因</th><th>解决方向</th></tr>
+    <tr><td><code>SyntaxError: invalid syntax</code></td><td>中文标点、漏括号、<code>=</code> 与 <code>==</code> 混用</td><td>看报错行，逐个检查标点和括号配对</td></tr>
+    <tr><td><code>IndentationError: unexpected indent</code></td><td>混用空格与 Tab，或缩进层级不对</td><td>统一 4 个空格，PyCharm 可显示空白字符</td></tr>
+    <tr><td><code>NameError: name 'x' is not defined</code></td><td>变量未定义或拼写不一致</td><td>检查定义处和使用处是否同名</td></tr>
+    <tr><td><code>TypeError: can only concatenate str ...</code></td><td><code>input()</code> 返回字符串，直接与数字相加</td><td>先 <code>int()</code> / <code>float()</code> 转换</td></tr>
+    <tr><td><code>IndexError: list index out of range</code></td><td>下标超过 <code>len()-1</code></td><td>打印 <code>len()</code> 确认边界；切片用 <code>[:n]</code></td></tr>
+    <tr><td><code>KeyError: 'name'</code></td><td>字典里没有这个键</td><td>用 <code>d.get('name', 默认值)</code> 或先判断键是否存在</td></tr>
+    <tr><td><code>ZeroDivisionError: division by zero</code></td><td>除数为 0（常见于平均值计算）</td><td>计算前先判断分母是否为 0</td></tr>
+    <tr><td><code>ModuleNotFoundError: No module named 'jieba'</code></td><td>第三方库没装，或装到了另一个环境</td><td>在项目解释器下执行 <code>pip install -r requirements.txt</code></td></tr>
+    <tr><td><code>RecursionError: maximum recursion depth exceeded</code></td><td>递归没有基线条件</td><td>检查递归函数的终止条件是否可达</td></tr>
+    <tr><td><code>UnicodeDecodeError</code></td><td>文件编码与读取时指定的编码不一致</td><td><code>open(..., encoding='utf-8')</code>，写出时也带上</td></tr>
+  </tbody></table>
+</section>
+
+<!-- ============ 十一 ============ -->
+<section class="sec" id="s11">
+  <h2><span class="no">十一</span>学习打卡表</h2>
+  <p class="lead">打印出来贴桌前，每周结束打一次勾。这张表不是给老师看的，是给你自己看进度用的——连续打卡比突击更有效。</p>
+
+  <table>
+    <tbody><tr><th style="width:50px;">周</th><th style="width:150px;">章节</th><th style="width:118px;">本周任务</th><th style="width:74px;">自评分</th><th>本周最大的疑问 / 收获</th><th style="width:52px;">完成</th></tr>
+    <tr><td>W1</td><td>第 1 章 环境与工具</td><td>1-1 → 1-6</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W2</td><td>第 2 章 数据类型</td><td>2-1 → 2-4</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W3</td><td>第 2 章尾 + 第 3 章</td><td>2-5 → 3-2</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W4</td><td>第 3 章 流程控制 <span class="chip p">M1</span></td><td>3-3 → 3-8</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W5</td><td>第 4 章 字符串</td><td>4-1 → 4-4</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W6</td><td>第 4 章尾 + 第 5 章</td><td>4-5 → 5-2</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W7</td><td>第 5 章 组合数据类型</td><td>5-3 → 5-7</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W8</td><td>第 5 章尾 + 第 6 章</td><td>5-8 → 6-2</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W9</td><td>第 6 章 函数 <span class="chip p">M2</span></td><td>6-3 → 6-7</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W10</td><td>第 7 章 文件与异常</td><td>7-1 → 7-4</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W11</td><td>第 7 章尾 + 第 8 章</td><td>7-5 → 8-1</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W12</td><td>第 8 章 面向对象</td><td>8-2 → 8-6</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W13</td><td>第 8 章尾 + 第 9 章</td><td>8-7 → 9-2</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W14</td><td>第 9 章尾 + 第 10 章</td><td>9-3 → 10-2</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W15</td><td>第 10 章 综合实战</td><td>10-3 → 10-6</td><td>　/100</td><td>　</td><td>□</td></tr>
+    <tr><td>W16</td><td>第 10 章 交付 <span class="chip p">M3</span></td><td>10-7 → 10-8</td><td>　/100</td><td>　</td><td>□</td></tr>
+  </tbody></table>
+
+  <h3 class="blk">11.1 每周围绕三件事打勾</h3>
+  <ul class="ck">
+    <li><b>代码</b>：本周所有任务的代码都跑通了，而且不看答案能重写关键几行</li>
+    <li><b>记录</b>：自检清单勾选完；AI 使用记录表填好；新报错记进收错本</li>
+    <li><b>复盘</b>：能用三句话向同桌讲清"这周我学会了什么、哪里卡过、怎么解决的"</li>
+  </ul>
+
+  <div class="box green"><b>最后一句话：</b>编程不是听会的，是敲出来的。73 个任务看着多，但每周只走 4–6 个，16 周后回头看，你会发现自己已经写完了一个完整项目。开始吧。</div>
+</section>
+
+<footer>
+  《Python编程基础》课程学习指南 · v1.0 · 2026-12-05<br>
+  由《Python编程基础-教材编写提纲 v1.3》按学习者视角改写 ｜ 6 模块 · 10 章 · 73 任务 · 96 学时 · 16 周<br>
+  配套：10 章正文 + 教学网站 + 10 个章节代码项目（83 个脚本全部实跑通过）<br>
+  工具链：PyCharm + Qoder CN + DeepSeek ｜ 版本号与考试大纲等易变信息以官网最新公告为准<br>
+  南京信息职业技术学院 <b>李维勇</b> 版权所有， 2026年12月
+</footer>
+
+</div><!-- /wrap -->
+
+<script>
+(function(){
+  var btn=document.getElementById('toggleAll');
+  var ds=Array.prototype.slice.call(document.querySelectorAll('details'));
+  var expanded=true;
+  btn&&btn.addEventListener('click',function(){
+    expanded=!expanded;
+    ds.forEach(function(d){d.open=expanded;});
+    btn.textContent=expanded?'全部收起':'全部展开';
+  });
+  var pb=document.getElementById('printBtn');
+  pb&&pb.addEventListener('click',function(){window.print();});
+  var oc=document.getElementById('openCh1');
+  oc&&oc.addEventListener('click',function(){window.open('Python编程基础-第1章.html','_blank');});
+  var ow=document.getElementById('openSite');
+  ow&&ow.addEventListener('click',function(){window.open('Python教学网站/index.html','_blank');});
+})();
+</script>
+
+<script>/* 代码块右上角一键复制（file:// 本地打开也可用） */
+(function(){
+  if(window.__pyCopyReady) return;
+  window.__pyCopyReady=true;
+  document.querySelectorAll('pre').forEach(function(pre){
+    if(pre.querySelector('.copy-btn')) return;
+    var codeEl=pre.querySelector('code')||pre;
+    var text=codeEl.textContent;   /* 先取文本再插按钮，避免把按钮文字复制进去 */
+    var b=document.createElement('button');
+    b.type='button'; b.className='copy-btn'; b.textContent='复制';
+    b.title='复制代码到剪贴板';
+    b.addEventListener('click',function(e){
+      e.preventDefault(); e.stopPropagation();
+      function ok(){b.textContent='已复制';setTimeout(function(){b.textContent='复制';},1600);}
+      function fail(){b.textContent='复制失败';setTimeout(function(){b.textContent='复制';},1600);}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=text; ta.setAttribute('readonly','');
+        ta.style.cssText='position:fixed;left:-9999px;top:0;';
+        document.body.appendChild(ta); ta.select();
+        try{document.execCommand('copy');ok();}catch(err){fail();}
+        document.body.removeChild(ta);
+      }
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(ok,fallback);
+      }else{fallback();}
+    });
+    pre.appendChild(b);
+  });
+})();</script>
+<script data-print-helper>
+/* 打印辅助：展开折叠块、恢复被收起的代码，打印后还原现场 */
+(function(){
+  if (window.__pyPrintHelperReady) return;
+  window.__pyPrintHelperReady = true;
+  var saved = [];
+  function openAll(){
+    saved = [];
+    document.querySelectorAll('details').forEach(function(d){
+      saved.push({el:d, type:'open', val:d.open});
+      d.open = true;
+    });
+    document.querySelectorAll('pre').forEach(function(p){
+      if (p.style.display === 'none') {
+        saved.push({el:p, type:'display', val:p.style.display});
+        p.style.display = '';
+      }
+    });
+  }
+  function restore(){
+    saved.forEach(function(s){
+      if (s.type === 'open') s.el.open = s.val;
+      else s.el.style.display = s.val;
+    });
+    saved = [];
+  }
+  window.addEventListener('beforeprint', openAll);
+  window.addEventListener('afterprint', restore);
+  var nativePrint = window.print;
+  window.print = function(){
+    openAll();
+    try { return nativePrint.apply(window, arguments); }
+    finally { setTimeout(restore, 400); }
+  };
+})();
+</script>
+
+</main>
+<footer class="doc-foot">
+  <div class="doc-foot-in"><span>© 2026 Python 编程基础课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+</footer>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="dc-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="dc-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+</svg>
+<script>
+(function () {
+  function apply() {
+    var u = /[?&]theme=(dark|light)/.exec(location.search);
+    var t = u ? u[1] : null;
+    if (!t) { try { t = localStorage.getItem('py-theme'); } catch (e) {} }
+    document.documentElement.dataset.theme = (t === 'dark' || t === 'light') ? t : 'light';
+  }
+  apply();
+  var btn = document.getElementById('themeToggleDoc');
+  if (btn) btn.addEventListener('click', function () {
+    var d = document.documentElement.dataset.theme === 'dark';
+    document.documentElement.dataset.theme = d ? 'light' : 'dark';
+    try { localStorage.setItem('py-theme', d ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《Python编程基础》课程教学网 · 10 章 · 96 学时 · 73 个教学任务 · PyCharm + Qoder CN + DeepSeek" />
+  <title>Python 编程基础 · 课程教学网</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== 图标库（内联 SVG，零外链依赖） ========== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V8a4 4 0 0 1 4-4h5"/><path d="M18 8v8a4 4 0 0 1-4 4H9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </svg>
+
+  <!-- ========== 顶部导航 ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>
+        <span class="brand-text">Python <small>编程基础</small></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#overview">课程概览</a>
+        <a href="#features">课程特色</a>
+        <a href="#chapters">章节目录</a>
+        <a href="#ai-lab">AI 加油站</a>
+        <a href="#resources">配套资源</a>
+        <a href="#path">学习路径</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题" title="切换主题">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="#chapters">开始学习<svg class="i-xs"><use href="#i-arrow"/></svg></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg class="icon-menu"><use href="#i-menu"/></svg>
+          <svg class="icon-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero 主视觉 ========== -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="badge"><span class="badge-dot"></span>2026 全新体系 · 10 章 · 96 学时</span>
+          <h1>从第一行代码<br /><span class="gradient-text">到完整项目</span></h1>
+          <p class="hero-lead">面向应用型计算机类专业零基础学习者。以真实校园任务串起 73 个递进任务，PyCharm + Qoder CN + DeepSeek 双 AI 全程陪跑，坚持"AI 是脚手架，不是代笔"。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#chapters">免费开始学习<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="#ai-lab"><svg class="i-sm"><use href="#i-spark"/></svg>了解 AI 加油站</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span>P</span><span>Q</span><span>D</span><span>+</span></div>
+            <div class="proof-text"><strong>6</strong> 大模块阶梯递进 <span class="sep">·</span> <strong>73</strong> 个教学任务</div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-halo"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-bar"><span>9:41</span><span class="phone-dots"><i></i><i></i><i></i></span></div>
+              <div class="phone-title">我的学习</div>
+              <div class="phone-progress">
+                <div class="pp-top"><span>16 周学习路线</span><b>68%</b></div>
+                <div class="pp-bar"><i></i></div>
+              </div>
+              <div class="phone-cards">
+                <div class="pcard"><span class="pcard-ico blue"><svg><use href="#i-code"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico cyan"><svg><use href="#i-spark"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico purple"><svg><use href="#i-book"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+              </div>
+              <div class="phone-tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="float-card fc-code">
+            <div class="fc-head"><i></i><i></i><i></i></div>
+            <pre><span class="c-key">from</span> decimal <span class="c-key">import</span> Decimal
+price = Decimal(<span class="c-str">"0.10"</span>) * <span class="c-num">3</span>
+<span class="c-fn">print</span>(<span class="c-str">f"应付：{price} 元"</span>)
+# 应付：0.30 元</pre>
+          </div>
+          <div class="float-card fc-badge"><span class="fcb-ico"><svg><use href="#i-check"/></svg></span><span><b>第 2 章已完成</b><small>继续第 3 章 →</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 数据概览 ========== -->
+    <section class="stats" id="overview">
+      <div class="container stats-grid">
+        <div class="stat reveal"><div class="stat-num">10<span>章</span></div><div class="stat-label">8 段式完整正文</div></div>
+        <div class="stat reveal"><div class="stat-num">96<span>学时</span></div><div class="stat-label">一学期 · 16 周 × 6 学时</div></div>
+        <div class="stat reveal"><div class="stat-num">73<span>+</span></div><div class="stat-label">贯穿全书的教学任务</div></div>
+        <div class="stat reveal"><div class="stat-num">AI<span> 双线</span></div><div class="stat-label">Qoder CN ＋ DeepSeek</div></div>
+      </div>
+    </section>
+
+    <!-- ========== 课程特色 ========== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">WHY THIS COURSE</span>
+          <h2>为零基础设计，为真实任务负责</h2>
+          <p>96 学时、6 大模块、10 章、73 个递进任务、83 个实跑脚本——把时间留给能写出来的程序，而不是抽象的语法清单。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>零基础起步</h3>
+            <p>从 Python 安装、PyCharm 解释器配置与第一行 <code>print()</code> 讲起，版本口径统一写"以官网最新稳定版为准"，不折腾环境。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-2"><svg><use href="#i-play"/></svg></span>
+            <h3>任务驱动，做中学</h3>
+            <p>每章按"目标—导入—储备—实施—实训—AI—小结—习题"8 段式组织，校园超市收银、成绩等级判定、BMI 计算器等任务带着知识点落地。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-3"><svg><use href="#i-spark"/></svg></span>
+            <h3>双 AI 全程陪跑</h3>
+            <p>Qoder CN 管代码辅助、DeepSeek 管智能答疑；固定"我先想 → AI 帮我 → 我验证"三步法与不代写、不泄密、不盲信三条红线。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-4"><svg><use href="#i-code"/></svg></span>
+            <h3>脚本全部实跑通过</h3>
+            <p>10 个独立 PyCharm 项目、83 个可运行脚本、10 个单元测试全部实机验证；每章含 README 与 requirements.txt，照着跑就有结果。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-5"><svg><use href="#i-route"/></svg></span>
+            <h3>六大模块，阶梯递进</h3>
+            <p>启航与 AI 工具 → 语言基础与流程 → 数据组织与函数 → 文件与异常 → 面向对象与工程化 → 综合实战，循序渐进不跳步。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-6"><svg><use href="#i-check"/></svg></span>
+            <h3>一个完整项目收口</h3>
+            <p>第 10 章图书借阅管理系统走完需求 → 建模 → 编码 → 持久化 → 测试 → 交付闭环，并完成必做的 AI 问答助手。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 章节目录 ========== -->
+    <section class="section section-alt" id="chapters">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">COURSE CHAPTERS</span>
+            <h2>10 章，循序渐进</h2>
+            <p>点击任意章节，进入教材原文与 8 段式小节目录。</p>
+          </div>
+          <div class="tabs" id="chapterTabs" role="tablist" aria-label="章节筛选">
+            <button class="tab active" role="tab" aria-selected="true" data-filter="all">全部</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="basic">基础篇 · 第 1–7 章</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="advanced">进阶篇 · 第 8–9 章</button>
+            <button class="tab" role="tab" aria-selected="false" data-filter="project">综合实战</button>
+          </div>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"><!-- 由 main.js 渲染 --></div>
+      </div>
+    </section>
+
+    <!-- ========== AI 加油站 ========== -->
+    <section class="section ai-section" id="ai-lab">
+      <div class="container ai-inner">
+        <div class="ai-copy reveal">
+          <span class="eyebrow eyebrow-light">AI 加油站</span>
+          <h2>你的 24 小时<br />编程助教</h2>
+          <p>把 AI 变成学习伙伴：看不懂的代码让它逐行解释，写不出的功能让它给思路，报错了按"报错四步法"帮你定位真正的原因。</p>
+          <ul class="ai-list">
+            <li><svg><use href="#i-check"/></svg>概念类比讲解，把抽象语法讲明白</li>
+            <li><svg><use href="#i-check"/></svg>启发式提问，引导你自己找到答案</li>
+            <li><svg><use href="#i-check"/></svg>报错四步法，定位异常背后的真实原因</li>
+            <li><svg><use href="#i-check"/></svg>结合当前章节，答完直接给下一步动作</li>
+          </ul>
+          <a class="btn btn-light btn-lg" href="ai-lab.html">进入 AI 加油站<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chat-card reveal" aria-hidden="true">
+          <div class="chat-head"><span class="chat-avatar"><svg><use href="#i-spark"/></svg></span><span><b>AI 助学助手</b><small>在线 · 随时为你解答</small></span><i class="chat-status"></i></div>
+          <div class="chat-body">
+            <div class="msg msg-user">为什么 0.1 + 0.2 不等于 0.3？</div>
+            <div class="msg msg-ai">
+              <span class="ai-mini"><svg><use href="#i-spark"/></svg></span>
+              <div class="ai-bubble">
+                <p>这是二进制浮点数的精度问题，不是 Python 的 bug</p>
+                <p><code>0.1</code> 和 <code>0.2</code> 在二进制里无法精确表示，相加后得到 <code>0.30000000000000004</code>。处理金额请用标准库 <code>Decimal</code>。</p>
+                <div class="mini-code"><span class="c-key">from</span> decimal <span class="c-key">import</span> Decimal
+Decimal(<span class="c-str">"0.1"</span>) + Decimal(<span class="c-str">"0.2"</span>)</div>
+                <p class="ai-tip">试试：把 0.1 改成字符串 "0.1" 再构造 Decimal，看看差别在哪？</p>
+              </div>
+            </div>
+            <div class="chat-input"><span>继续追问...</span><i><svg><use href="#i-arrow"/></svg></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 学习路径 ========== -->
+    <section class="section" id="path">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">LEARNING PATH</span>
+          <h2>四步走，稳稳上手</h2>
+          <p>对应 16 周学习路线，照着走就不会迷路。</p>
+        </div>
+        <div class="timeline">
+          <article class="step reveal"><div class="step-top"><span class="step-num">01</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第一阶段 · 第 1 章 · 6 学时</span><h3>工具链就位</h3><p>装好 Python 与 PyCharm，运行第一个程序，学会用 Qoder CN 与 DeepSeek 提好第一个问题。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">02</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第二阶段 · 第 2–4 章 · 26 学时</span><h3>打牢语言基础</h3><p>变量类型与运算符、分支循环、字符串处理；用校园收银与成绩判定把语法变成代码。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">03</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第三阶段 · 第 5–7 章 · 32 学时</span><h3>组织数据与代码</h3><p>列表元组字典集合、函数与递归、CSV/JSON 文件与异常处理，让程序存得下、崩不了。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">04</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第四阶段 · 第 8–10 章 · 32 学时</span><h3>面向对象与项目收口</h3><p>类与继承、模块与第三方库，最后独立完成图书借阅管理系统与必做 AI 问答助手。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 配套资源 ========== -->
+    <section class="section section-alt" id="resources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">RESOURCES</span>
+          <h2>配套资源，随取随用</h2>
+          <p>课程学习指南、教材编写提纲与 10 个章节项目源码，全部与课程内容一一对应。</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card reveal" href="guide.html">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>课程学习指南</h3>
+            <p>16 周学习路线、8 段式学习法、双 AI 使用手册、分章路径、考核说明与避坑 FAQ。</p>
+            <span class="res-link">打开指南 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="appendix.html">
+            <span class="feature-icon tone-2"><svg><use href="#i-layers"/></svg></span>
+            <h3>教材编写提纲</h3>
+            <p>全书结构与 96 学时分配、6 大模块安排、10 章 73 任务设计及体例规范。</p>
+            <span class="res-link">查看提纲 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="source.html">
+            <span class="feature-icon tone-3"><svg><use href="#i-code"/></svg></span>
+            <h3>全书配套源码</h3>
+            <p>10 个独立 PyCharm 项目、83 个实跑脚本，按章打包，解压即可在 PyCharm 中运行。</p>
+            <span class="res-link">下载源码 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 结尾 CTA ========== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div><h2>准备好开始了吗？</h2><p>从第 1 章开始，今天的你就能跑出自己的第一个 Python 程序。</p></div>
+        <a class="btn btn-white btn-lg" href="#top">开启学习之旅<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#i-layers"/></svg></span><span class="brand-text">Python <small>编程基础</small></span></a>
+        <p>面向零基础学习者的任务驱动式课程门户。<br />10 章体系化内容与双 AI 助学一体。</p>
+      </div>
+      <div class="footer-col"><h4>课程</h4><a href="#chapters">章节目录</a><a href="#path">学习路径</a><a href="#features">课程特色</a></div>
+      <div class="footer-col"><h4>资源</h4><a href="ai-lab.html">AI 加油站</a><a href="guide.html">学习指南</a><a href="appendix.html">教材编写提纲</a><a href="source.html">配套源码</a><a href="help.html">帮助中心</a></div>
+      <div class="footer-col"><h4>关于</h4><a href="about.html">课程介绍</a><a href="about.html#team">教学团队</a><a href="about.html#contact">联系我们</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 Python 编程基础课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg><use href="#i-up"/></svg></button>
+
+  <script src="data/chapter-index.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
